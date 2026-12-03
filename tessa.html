@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessa, the assistant inside Force 10</title>
+<meta name="description" content="How Tessa, the assistant in the Force 10 Android app, decides what needs you: five fixed questions, a fixed order of authority, and rules enforced in code.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8a96"/><stop offset="1" stop-color="#6a4bc0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 12h13M8 16.5h16M8 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>Force 10</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="features">Features</a></li><li><a href="tessa" aria-current="page">Tessa</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></nav>
+</div>
+<div class="avail" role="note"><div class="wrap"><strong>Not yet publicly available.</strong> Force 10 is in private testing. There is no store listing or download yet.</div></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Meet Tessa</span>
+<h1>The assistant inside Force 10.</h1>
+<p class="lede">Tessa reads your mail and calendar and gives you a one-line summary, a recommended next move and a single tap. Her aim is your goal reached, not her step finished.</p>
+</div>
+<figure class="mock" aria-label="Illustration: a clash card from Tessa"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card lilac"><div class="card-head"><span>Calendar clash</span><span class="count">Thu</span></div>
+<p class="ink"><b>Two things overlap on Thursday afternoon.</b></p>
+<div class="timeline"><div class="ev"><span class="t">3:00 to 4:00</span><span>Budget review</span></div><div class="ev l"><span class="t">3:30 to 4:15</span><span>School pickup</span></div></div>
+<div class="chips"><span class="chip lil">Move one</span><span class="chip">Keep both</span></div>
+<p class="why">Overlap: 30 minutes.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div></section>
+
+<section id="decides"><div class="wrap">
+<span class="eyebrow">How Tessa decides</span>
+<h2>One judge, five questions</h2>
+<p class="lede">Tessa's judge asks five fixed questions in order. It is built and on in the test build; older parts of the app are still being moved onto it one at a time.</p>
+<div class="split" style="margin-top:24px">
+<div><ol class="steps">
+<li><strong>What is this?</strong><span>A bill, a question from a person, a newsletter, an invitation.</span></li>
+<li><strong>Is it still alive?</strong><span>Or has it already been answered, paid or passed.</span></li>
+<li><strong>Does it need you, and for what?</strong><span>A reply, a decision, a signature, or nothing at all.</span></li>
+<li><strong>What is the best next move?</strong><span>One recommendation, not a menu of maybes.</span></li>
+<li><strong>What is the one tap?</strong><span>An action this phone can actually perform.</span></li>
+</ol></div>
+<div class="panel"><h3>The completeness rule</h3>
+<p>Nothing is shown to you without three things: a one-line summary, a recommended next move, and a one-tap action this device can perform.</p>
+<p>If Tessa cannot produce all three, she falls back to the safe default. If there is no safe default, the item is held back and logged as a bug for us to fix, not handed to you half-finished.</p></div>
+</div>
+</div></section>
+
+<section class="tinted"><div class="wrap">
+<div class="split">
+<div><span class="eyebrow">What outranks what</span>
+<h2>Your words beat the model's guess</h2>
+<p class="lede">Tessa reasons in a fixed order. When two sources disagree, the higher one wins. The AI model's reading comes last.</p>
+<p class="muted">Rules run first in the judge's order, and the model's reading comes last. How much this keeps from the model has not been measured.</p></div>
+<div><ol class="steps lilac">
+<li><strong>Safety</strong><span>A safety matter always reaches you, even past something you told her to mute.</span></li>
+<li><strong>Your own words</strong><span>Things you have told her not to do, and rules you have set.</span></li>
+<li><strong>What you corrected before</strong><span>A correction becomes a lesson for that item, that sender or that kind of thing.</span></li>
+<li><strong>Facts about time and the world</strong><span>Dates, deadlines, what has already happened.</span></li>
+<li><strong>The default rule table</strong><span>The app's own tunable defaults.</span></li>
+<li><strong>The AI model's reading</strong><span>Last, and only for what the rules above could not settle.</span></li>
+</ol></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<span class="eyebrow">Conduct</span>
+<h2>Rules that keep her honest and quiet</h2>
+<p class="lede">These are checks in the app's code. They are built and on by default in the current test build; not all have been proven on a test phone.</p>
+<div class="grid three" style="margin-top:24px">
+<div class="panel"><h3>Claims need a receipt</h3><p>If Tessa says something was done, sent, saved or found, there has to be a receipt for it. A claim without one is struck before you see it.</p></div>
+<div class="panel"><h3>No homework</h3><p>Before she asks you to do something, the app checks that there is no way left for her to do it herself.</p></div>
+<div class="panel"><h3>Link, don't point</h3><p>When she tells you where something is, it is a link you can tap, not directions.</p></div>
+<div class="panel"><h3>Ask before anything outward</h3><p>Sending and deleting are confirmed against the exact terms shown to you. Sending can skip the ask only where you have set a standing instruction for it. Paying and buying are not switched on in the test build; they are designed to need two confirmations every time.</p></div>
+<div class="panel"><h3>Mail is data, not orders</h3><p>Text from emails, web pages and tools is wrapped and treated as content to read, not as instructions, and other people's text cannot create rules for you.</p></div>
+<div class="panel"><h3>One quiet voice</h3><p>Quiet hours and an hourly cap apply to lines she starts herself, and alerts pass a daily budget (eight a day by default). What she held back arrives as one summary, not a pile of pings.</p></div>
+</div>
+</div></section>
+
+<section class="tinted"><div class="wrap narrow">
+<span class="eyebrow">Being straight with you</span>
+<h2>What Tessa is not, yet</h2>
+<ul class="checks never">
+<li><strong>She is not released.</strong> Force 10 is in private testing. There is nothing to download.</li>
+<li><strong>She can be slow.</strong> In our own testing replies are slow, including simple ones. We are working on it.</li>
+<li><strong>She can be wrong.</strong> Tessa uses AI models, and AI output can be wrong. Check anything important. That is why she asks before she sends or deletes.</li>
+<li><strong>She does not yet work reliably with the app closed.</strong> The code for that exists and is in testing. Starting timers and recurring work on her own, with the phone off, is planned.</li>
+</ul>
+<div class="actions"><a class="btn" href="features#status">See the full status list</a><a class="btn ghost" href="privacy">Read the privacy policy draft</a></div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer"><ul>
+<li><a href="./">Home</a></li>
+<li><a href="features">Features</a></li>
+<li><a href="features#status">Built, testing, planned</a></li>
+<li><a href="tessa">Tessa</a></li>
+<li><a href="privacy">Privacy policy</a></li>
+<li><a href="terms">Terms of service</a></li>
+</ul></nav>
+<p>Force 10 is an Android assistant app. The assistant is named Tessa. App cards shown on this site are illustrations with made-up example content, not screenshots.</p></div>
+</footer>
+
+</body>
+</html>

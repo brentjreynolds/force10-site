@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Force 10: an assistant for your inbox, calendar and day</title>
+<meta name="description" content="Force 10 is an Android assistant in private testing. It sorts your Gmail, drafts replies for your approval and warns you about calendar clashes. Not yet publicly available.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8a96"/><stop offset="1" stop-color="#6a4bc0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 12h13M8 16.5h16M8 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>Force 10</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="features">Features</a></li><li><a href="tessa">Tessa</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></nav>
+</div>
+<div class="avail" role="note"><div class="wrap"><strong>Not yet publicly available.</strong> Force 10 is in private testing. There is no store listing or download yet.</div></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Force 10 for Android, with an assistant named Tessa</span>
+<h1>An assistant for your inbox, calendar and day.</h1>
+<p class="lede">Force 10 is an Android app with an assistant named Tessa. With your permission it reads your Gmail and Google Calendar, sorts your mail into a short Brief, lets you archive the noise in one batch with Undo, drafts replies for you to approve, and keeps a list of what you are waiting on. It asks before it sends or deletes anything. This describes the current private test build.</p>
+<div class="actions"><a class="btn" href="features">See what it does</a><a class="btn ghost" href="features#status">What is built today</a></div>
+</div>
+<figure class="mock" aria-label="Illustration: the Needs you card"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card aqua"><div class="card-head"><span>Needs you</span><span class="count">3</span></div>
+<div class="row"><span class="dot"></span><div><b>Lease renewal: reply by Friday</b><small>From the property office. A draft reply is ready for you to read.</small></div></div>
+<div class="row"><span class="dot"></span><div><b>School form needs a signature</b><small>Due Thursday.</small></div></div>
+<div class="row"><span class="dot"></span><div><b>Dentist asks to confirm Tuesday</b><small>A draft confirmation is ready.</small></div></div>
+<div class="chips"><span class="chip pri">Open draft</span><span class="chip">Later</span></div></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+<span class="eyebrow">In the app</span>
+<h2>Four cards from the test build</h2>
+<p class="lede">Tessa does the reading. You get a short card with one recommendation and a tap.</p>
+<div class="grid two" style="margin-top:28px">
+<div class="panel"><h3>Needs you</h3><p class="muted">The short list of mail that actually wants something from you. The list is capped (seven by default) so it stays a list you can finish.</p><figure class="mock" aria-label="Illustration: Needs you list"><div class="stack"><div class="card aqua"><div class="card-head"><span>Needs you</span><span class="count">3</span></div>
+<div class="row"><span class="dot"></span><div><b>Lease renewal: reply by Friday</b><small>From the property office. A draft reply is ready for you to read.</small></div></div>
+<div class="row"><span class="dot"></span><div><b>School form needs a signature</b><small>Due Thursday.</small></div></div>
+<div class="row"><span class="dot"></span><div><b>Dentist asks to confirm Tuesday</b><small>A draft confirmation is ready.</small></div></div>
+<div class="chips"><span class="chip pri">Open draft</span><span class="chip">Later</span></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure></div>
+<div class="panel"><h3>Calendar clash</h3><p class="muted">When two events collide, Tessa says so and offers the two honest choices: Keep both, or Move one.</p><figure class="mock" aria-label="Illustration: calendar clash with Keep both and Move one"><div class="stack"><div class="card lilac"><div class="card-head"><span>Calendar clash</span><span class="count">Thu</span></div>
+<p class="ink"><b>Two things overlap on Thursday afternoon.</b></p>
+<div class="timeline"><div class="ev"><span class="t">3:00 to 4:00</span><span>Budget review</span></div><div class="ev l"><span class="t">3:30 to 4:15</span><span>School pickup</span></div></div>
+<div class="chips"><span class="chip lil">Move one</span><span class="chip">Keep both</span></div>
+<p class="why">Overlap: 30 minutes.</p></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure></div>
+<div class="panel"><h3>Waiting on</h3><p class="muted">A list of things you are waiting to hear back about.</p><figure class="mock" aria-label="Illustration: Waiting on list"><div class="stack"><div class="card"><div class="card-head"><span>Waiting on</span><span class="count">2</span></div>
+<div class="row"><span class="dot l"></span><div><b>Quote from the roofer</b><small>You asked on Monday. No reply yet.</small></div></div>
+<div class="row"><span class="dot l"></span><div><b>Signed contract from Dana</b><small>Sent last week. No reply yet.</small></div></div>
+<div class="chips"><span class="chip pri">Open</span><span class="chip">Later</span></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure></div>
+<div class="panel"><h3>Undo</h3><p class="muted">Everything Tessa archives is listed, each with its own Undo for 60 minutes.</p><figure class="mock" aria-label="Illustration: What I archived, with Undo"><div class="stack"><div class="card aqua"><div class="card-head"><span>What I archived</span><span class="count">12</span></div>
+<div class="row"><span class="dot"></span><div><b>Weekly deals newsletter</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<div class="row"><span class="dot"></span><div><b>Order receipt</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<div class="row"><span class="dot"></span><div><b>No-reply shipping notice</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<p class="why">Each archive has its own receipt and its own Undo.</p></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="tinted" id="decides"><div class="wrap">
+<span class="eyebrow">How Tessa decides</span>
+<h2>The same five questions, in order</h2>
+<p class="lede">Tessa's judge asks five fixed questions in order. It is built and on in the test build; older parts of the app are still being moved onto it one at a time. If Tessa cannot give you a one-line summary, a recommended next move and a one-tap action, the item is not shown as a card.</p>
+<div class="split" style="margin-top:28px">
+<div><ol class="steps">
+<li><strong>What is this?</strong><span>A bill, a question from a person, a newsletter, an invitation.</span></li>
+<li><strong>Is it still alive?</strong><span>Or has it already been answered, paid or passed.</span></li>
+<li><strong>Does it need you, and for what?</strong><span>A reply, a decision, a signature, or nothing at all.</span></li>
+<li><strong>What is the best next move?</strong><span>One recommendation, not a menu of maybes.</span></li>
+<li><strong>What is the one tap?</strong><span>An action this phone can actually perform.</span></li>
+</ol></div>
+<div><h3>And when sources disagree, the higher one wins</h3><ol class="steps lilac">
+<li><strong>Safety</strong><span>A safety matter always reaches you, even past something you told her to mute.</span></li>
+<li><strong>Your own words</strong><span>Things you have told her not to do, and rules you have set.</span></li>
+<li><strong>What you corrected before</strong><span>A correction becomes a lesson for that item, that sender or that kind of thing.</span></li>
+<li><strong>Facts about time and the world</strong><span>Dates, deadlines, what has already happened.</span></li>
+<li><strong>The default rule table</strong><span>The app's own tunable defaults.</span></li>
+<li><strong>The AI model's reading</strong><span>Last, and only for what the rules above could not settle.</span></li>
+</ol><p style="margin-top:16px"><a href="tessa">More about how Tessa behaves</a></p></div>
+</div>
+</div></section>
+
+<section id="google"><div class="wrap grid two">
+<div>
+<span class="eyebrow">Your Google account</span>
+<h2>What Force 10 uses from your Google account, and why</h2>
+<ul class="checks">
+<li><strong>Read your Gmail</strong> to sort mail and spot what needs you.</li>
+<li><strong>Change your Gmail</strong> (archive, mark read) when you tap, or when you have told it to. Archives can be undone for 60 minutes. Labelling is still in testing.</li>
+<li><strong>Create and send email</strong> only after you approve the draft, or under a standing instruction you created and can turn off.</li>
+<li><strong>Read your Google Calendar events, and add, move or remove events you own</strong> when you ask or tap, to warn you about clashes.</li>
+<li><strong>Save its own working notes</strong> as files it creates in your Google Drive (saved Tessa conversation threads and activity logs, which can quote your mail). The public release will ask only for access to files it creates or that you open with it, not your other Drive files. The current private test build can ask for wider Drive and Sheets access.</li>
+<li><strong>Your Google account email</strong> to know which account is connected.</li>
+</ul>
+</div>
+<div>
+<div class="panel">
+<h2 style="font-size:1.4rem">What it never does</h2>
+<ul class="checks never">
+<li>It does not sell your data or show ads.</li>
+<li>It does not use your Gmail or Calendar content to train AI models. Its AI providers' commercial/API terms state they do not train on it either.</li>
+<li>No person at Force 10 reads your mail, apart from the narrow cases in the <a href="privacy">privacy policy</a>. Text needed for a request is sent to an AI provider to answer it.</li>
+</ul>
+<p>You can disconnect Google from inside the app at any time, which deletes the Google credential we hold and clears the mail and calendar data cached on your phone, or revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>Force 10's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+</div>
+</div>
+</div></section>
+
+<section class="tinted"><div class="wrap">
+<span class="eyebrow">Where things stand</span>
+<h2>Built, in testing, planned</h2>
+<p class="lede">Force 10 is not released. The features page marks each feature as built, in testing or planned.</p>
+<div class="grid three" style="margin-top:24px">
+<div class="panel"><p><span class="pill built">Built</span></p><p>The Brief and its groups, Needs you, Waiting on, clash warnings with Keep both / Move one, batch archive with Undo, standing instructions.</p></div>
+<div class="panel"><p><span class="pill testing">In testing</span></p><p>Sending approved drafts, text messages, the notification noise filter, watching mail and calendar while the app is closed (built, not yet reliable or deployed).</p></div>
+<div class="panel"><p><span class="pill planned">Planned</span></p><p>Google's verification review and a public release. Timers and recurring work that start by themselves with the phone off.</p></div>
+</div>
+<div class="actions"><a class="btn" href="features#status">Read the full status list</a></div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer"><ul>
+<li><a href="./">Home</a></li>
+<li><a href="features">Features</a></li>
+<li><a href="features#status">Built, testing, planned</a></li>
+<li><a href="tessa">Tessa</a></li>
+<li><a href="privacy">Privacy policy</a></li>
+<li><a href="terms">Terms of service</a></li>
+</ul></nav>
+<p>Force 10 is an Android assistant app. The assistant is named Tessa. App cards shown on this site are illustrations with made-up example content, not screenshots.</p></div>
+</footer>
+
+</body>
+</html>

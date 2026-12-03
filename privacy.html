@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Force 10 privacy policy</title>
+<meta name="description" content="Draft privacy policy for the Force 10 Android assistant app, including the Google API Services User Data Policy Limited Use statement.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8a96"/><stop offset="1" stop-color="#6a4bc0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 12h13M8 16.5h16M8 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>Force 10</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="features">Features</a></li><li><a href="tessa">Tessa</a></li><li><a href="privacy" aria-current="page">Privacy</a></li><li><a href="terms">Terms</a></li></ul></nav>
+</div>
+<div class="avail" role="note"><div class="wrap"><strong>Not yet publicly available.</strong> Force 10 is in private testing. There is no store listing or download yet.</div></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="draft-banner" role="note"><div class="wrap">Draft, not yet in effect. <span>This document is a draft and is not in effect. Public release is pending. Text in {{double braces}} marks details that are not final.</span></div></div>
+<article class="legal"><div class="wrap narrow">
+<h1>Force 10 privacy policy</h1>
+<p>Effective {{EFFECTIVE_DATE}}. Operated by {{LEGAL_ENTITY}} ("Force 10", "we"). Contact: force10.qa.receiver@gmail.com. Home page: https://{{DOMAIN}}/</p>
+<h2>1. What this app is</h2>
+<p>Force 10 is an Android assistant app. After you sign in with Google and grant permission, it helps you manage Gmail, Google Calendar and files it creates in Google Drive.</p>
+<h2>2. Information we access</h2>
+<ul>
+<li><strong>Google account email address</strong>, to identify the connected account.</li>
+<li><strong>Gmail</strong>: message headers, bodies, labels and threads, to sort mail, summarize it, find what needs a reply, prepare drafts, archive/label/mark read, and send drafts you approve or that a standing instruction you set covers.</li>
+<li><strong>Google Calendar</strong>: events, to detect clashes, show your day, and add, change or remove events you own when you ask.</li>
+<li><strong>Google Drive</strong>: only files the app itself creates, or that you choose to open with it (saved Tessa conversation threads and activity logs, which can quote your mail). The public release will ask only for this per-file access and cannot see your other Drive files. The current private test build, used only by its owner, can ask for wider Drive and Sheets access.</li>
+<li><strong>Information you give the app</strong>: messages to the assistant, settings and preferences.</li>
+</ul>
+<h2>2a. Other phone permissions</h2>
+<p>Separately from Google data, the private test build can ask for Android permissions including contacts, SMS, phone, microphone, location, notifications, usage access and accessibility. Each is used only for the feature that needs it and is subject to this same policy. The set of permissions the public release keeps is not final; this section will list exactly those, with the purpose of each, before release.</p>
+<h2>3. How we use it</h2>
+<p>Only to provide and improve the user-facing features you can see in the app: sorting and summarizing mail, preparing drafts for your approval, tracking things you are waiting on, calendar warnings and events, and recording what the assistant did for you. We do not use Google user data for advertising, and we do not sell it.</p>
+<h2>4. What we store and where</h2>
+<p>We do not store the text of your mail or calendar events on our servers. The app keeps a working copy of recent mail and events on your phone, which is cleared when you disconnect. On your device we keep records of actions taken, tasks and follow-ups, your settings, and learned preferences. Our servers store your Google account email address, your encrypted Google refresh token, daily usage counts (deleted after 180 days), a push-notification token, and any bug reports you send. To keep working when the app is closed, our server stores your Google refresh token, encrypted, and uses it to watch your Gmail and Calendar for changes and send you a notice; that background watch does not read message or event text. Our hosting provider keeps database backups for a limited period and deletes them on its own schedule. The files the app creates in your Google Drive (such as saved Tessa conversation threads, which can quote your mail) belong to you: disconnecting stops our access but does not delete them, and you can delete them in Drive at any time. If you choose to attach a screenshot of the app to a bug report, it is stored with that report until we delete it. Text you share into Force 10 from another app is processed like any other request you make.</p>
+<h2>5. AI model providers</h2>
+<p>To answer a request, the text needed for that request is sent to an AI model provider through our gateway. Our AI providers' commercial/API terms state they do not train their models on our content. Providers may keep requests for a limited time for abuse monitoring, under their terms.</p>
+<h2>6. Sharing</h2>
+<p>We do not sell or rent Google user data. We transfer it only (a) to AI providers and our hosting provider as described above, to provide the feature you asked for, (b) to comply with applicable law, (c) for security purposes such as investigating abuse, or (d) as part of a merger, acquisition or sale of assets, with notice to you.</p>
+<h2>7. Google API Services User Data Policy: Limited Use</h2>
+<p>Force 10's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Specifically: we use Google user data only to provide and improve user-facing features prominent in the app; we do not transfer it to others except as needed to provide those features, to comply with law, for security purposes, or as part of a merger or sale with notice to you; we do not use it for serving ads, including retargeting or interest-based ads; and no human reads it unless you give consent for specific messages, it is necessary for security or abuse investigation, or it is required by law. We do not use Google user data to develop, improve or train generalized AI or machine-learning models.</p>
+<h2>8. Security</h2>
+<p>On your phone, secrets are encrypted with a key held in the Android Keystore. On our server, your Google refresh token is encrypted (AES-GCM) before it is stored, in a table not reachable by app clients. Data is sent over HTTPS. App backups to the cloud are turned off.</p>
+<h2>9. Retention and deletion</h2>
+<p>You can disconnect Google inside the app (Settings). Disconnecting deletes your stored Google credential on our server and clears the Gmail and Calendar data cached on your phone. You can also revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To have the remaining records we hold about you deleted, email force10.qa.receiver@gmail.com. Copies in our hosting provider's backups expire on the provider's schedule. The time we take to complete a deletion request will be stated here before public release.</p>
+<h2>10. Children</h2>
+<p>Force 10 is not directed to children under 13 and we do not knowingly collect their information.</p>
+<h2>11. Your choices and rights</h2>
+<p>You may access, correct or delete your data, and withdraw consent, by disconnecting in the app's settings or emailing us. Rights under laws that apply to you (for example GDPR or CCPA) are honored on request.</p>
+<h2>12. Changes</h2>
+<p>We will post changes on this page with a new effective date, and notify you in the app for material changes.</p>
+<p><a href="./">Home</a> · <a href="terms">Terms</a></p>
+</div></article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer"><ul>
+<li><a href="./">Home</a></li>
+<li><a href="features">Features</a></li>
+<li><a href="features#status">Built, testing, planned</a></li>
+<li><a href="tessa">Tessa</a></li>
+<li><a href="privacy">Privacy policy</a></li>
+<li><a href="terms">Terms of service</a></li>
+</ul></nav>
+<p>Force 10 is an Android assistant app. The assistant is named Tessa. App cards shown on this site are illustrations with made-up example content, not screenshots.</p>
+
+</div>
+</footer>
+
+</body>
+</html>

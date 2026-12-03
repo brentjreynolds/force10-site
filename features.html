@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Force 10 features: what is built, in testing and planned</title>
+<meta name="description" content="What the Force 10 Android assistant does today, shown as illustrated app cards, with an honest built, in testing and planned status list.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8a96"/><stop offset="1" stop-color="#6a4bc0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 12h13M8 16.5h16M8 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>Force 10</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="features" aria-current="page">Features</a></li><li><a href="tessa">Tessa</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></nav>
+</div>
+<div class="avail" role="note"><div class="wrap"><strong>Not yet publicly available.</strong> Force 10 is in private testing. There is no store listing or download yet.</div></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero"><div class="wrap narrow">
+<span class="eyebrow">Features</span>
+<h1>Less to read. Fewer decisions. You approve what is sent.</h1>
+<p class="lede">What Force 10 does today in its current test build, shown as app cards. Each feature is marked with its real status, and the <a href="#status">full status list</a> is at the bottom of this page.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="split">
+<div><p><span class="pill built">Built</span></p><h2>The Brief sorts your mail into five groups</h2>
+<p>Needs you, Waiting on, Not sure, FYI, and a "Not for you" group for newsletters, receipts and no-reply mail. The order follows what needs you first.</p>
+<ul class="checks"><li>Needs you is capped, seven by default, so it stays short.</li><li>When Tessa is not sure, she says so. That is the Not sure group.</li><li>Nothing in "Not for you" is deleted. It is set aside.</li></ul></div>
+<figure class="mock" aria-label="Illustration: the Brief with its five groups"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card aqua"><div class="card-head"><span>Needs you</span><span class="count">3</span></div><p class="ink">Lease renewal, school form, dentist.</p></div>
+<div class="card lilac"><div class="card-head"><span>Waiting on</span><span class="count">2</span></div><p class="ink">Roofer quote, signed contract.</p></div>
+<div class="card"><div class="card-head"><span>Not sure</span><span class="count">1</span></div><p>An invitation Tessa could not place. She asks instead of guessing.</p></div>
+<div class="card"><div class="card-head"><span>FYI</span><span class="count">4</span></div><p>Worth knowing, nothing to do.</p></div>
+<div class="card"><div class="card-head"><span>Not for you</span><span class="count">12</span></div><p>Newsletters, receipts and no-reply mail, set aside.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split flip">
+<div><p><span class="pill built">Built</span></p><h2>Calendar clashes, with two clear choices</h2>
+<p>Tessa checks for overlaps, travel time between events, wrong-day mistakes, back-to-back meetings and double-bookings. When she finds one you get a card with Keep both and Move one.</p>
+<ul class="checks"><li>An event marked as fixed is never offered a move.</li><li>If you overrule a suggestion, it does not come back.</li></ul></div>
+<figure class="mock" aria-label="Illustration: calendar clash with Keep both and Move one"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card lilac"><div class="card-head"><span>Calendar clash</span><span class="count">Thu</span></div>
+<p class="ink"><b>Two things overlap on Thursday afternoon.</b></p>
+<div class="timeline"><div class="ev"><span class="t">3:00 to 4:00</span><span>Budget review</span></div><div class="ev l"><span class="t">3:30 to 4:15</span><span>School pickup</span></div></div>
+<div class="chips"><span class="chip lil">Move one</span><span class="chip">Keep both</span></div>
+<p class="why">Overlap: 30 minutes.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split">
+<div><p><span class="pill built">Built</span></p><h2>Waiting on: the replies that never came</h2>
+<p>Tessa keeps a list of things you are waiting on and, when the app is opened or refreshed, looks for follow-ups you owe and deadlines in email.</p></div>
+<figure class="mock" aria-label="Illustration: Waiting on list"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card"><div class="card-head"><span>Waiting on</span><span class="count">2</span></div>
+<div class="row"><span class="dot l"></span><div><b>Quote from the roofer</b><small>You asked on Monday. No reply yet.</small></div></div>
+<div class="row"><span class="dot l"></span><div><b>Signed contract from Dana</b><small>Sent last week. No reply yet.</small></div></div>
+<div class="chips"><span class="chip pri">Open</span><span class="chip">Later</span></div></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split flip">
+<div><p><span class="pill built">Built</span></p><h2>Archives can be undone for 60 minutes</h2>
+<p>Archive the archive-ready mail in one batch. Each email gets a receipt and its own Undo, and "What I archived" lists them all. Archives can be undone for 60 minutes.</p></div>
+<figure class="mock" aria-label="Illustration: What I archived, with Undo"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card aqua"><div class="card-head"><span>What I archived</span><span class="count">12</span></div>
+<div class="row"><span class="dot"></span><div><b>Weekly deals newsletter</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<div class="row"><span class="dot"></span><div><b>Order receipt</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<div class="row"><span class="dot"></span><div><b>No-reply shipping notice</b><small>Filed under Not for you.</small></div><span class="chip">Undo</span></div>
+<p class="why">Each archive has its own receipt and its own Undo.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split">
+<div><p><span class="pill built">Built</span></p><h2>A budget for your attention</h2>
+<p>Alerts pass an attention budget: by default eight a day, four in the tray at once, and quiet from 10 PM to 7 AM. Lines Tessa starts herself also have an hourly cap. Held alerts are listed in the Brief with the reason. Notifications have not yet been proven on a test phone.</p></div>
+<figure class="mock" aria-label="Illustration: held alerts with reasons"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card lilac"><div class="card-head"><span>Held for you</span><span class="count">2</span></div>
+<div class="row"><span class="dot l"></span><div><b>Package delivered</b><small>Held: not urgent, and it arrived in quiet hours.</small></div></div>
+<div class="row"><span class="dot l"></span><div><b>Monthly statement is ready</b><small>Held: nothing to do before the due date.</small></div></div>
+<p class="why">Held alerts are listed in the Brief, each with its reason.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split flip">
+<div><p><span class="pill built">Built</span></p><h2>Tell her once</h2>
+<p>A casual wish becomes a standing instruction. It applies at once on trial, with a 60-minute undo. Rules Tessa works out for herself are offered once and do nothing until you accept them.</p>
+<ul class="checks"><li>Text written by other people cannot create rules for you.</li><li>You can see, change and undo what she has learned.</li></ul></div>
+<figure class="mock" aria-label="Illustration: a standing instruction on trial"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card"><p><b>You:</b> Stop showing me the gym's promo emails.</p></div>
+<div class="card aqua"><div class="card-head"><span>Standing instruction</span><span class="count">On trial</span></div>
+<p class="ink"><b>Got it. I will file promo mail from the gym quietly from now on.</b></p>
+<p class="ink">This is on trial. You can undo it for the next 60 minutes, and you can see and change it any time.</p>
+<div class="chips"><span class="chip">Undo</span><span class="chip">Show my rules</span></div></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+
+<div class="split">
+<div><p><span class="pill testing">In testing</span></p><h2>Drafts you approve before anything is sent</h2>
+<p>Tessa prepares a reply and shows you what will be sent and to whom. It goes when you tap, unless you have set a standing instruction. Drafting and send-on-tap are built; the send path has not yet been proven on a test phone, so we list it as in testing.</p></div>
+<figure class="mock" aria-label="Illustration: a draft reply waiting for approval"><div class="phone"><div class="phone-bar"><span class="who"><span class="avatar"></span>Tessa</span><span>Force 10</span></div><div class="stack"><div class="card lilac"><div class="card-head"><span>Draft for your approval</span><span class="count">Not sent</span></div>
+<p class="ink"><b>To:</b> property office<br><b>Subject:</b> Re: Lease renewal</p>
+<p class="ink">Thanks for sending this over. We would like to renew for another 12 months on the terms in your letter.</p>
+<div class="chips"><span class="chip lil">Send</span><span class="chip">Edit</span><span class="chip">Discard</span></div>
+<p class="why">Nothing is sent until you tap Send.</p></div></div></div><figcaption><b>Illustration, not a screenshot.</b> Example content is made up.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="tinted" id="status"><div class="wrap">
+<span class="eyebrow">Status</span>
+<h2>Built, in testing, planned</h2>
+<p class="lede">Force 10 is in private testing and is not publicly available. This is the plain list.</p>
+<ul class="legend">
+<li><span class="pill built">Built</span><span>Written and switched on by default in the current test build. "Built" does not mean released, and most of it has not yet been proven on a test phone.</span></li>
+<li><span class="pill testing">In testing</span><span>Code exists, but it is switched off, running in watch-only mode, not deployed, or not yet proven on a test phone.</span></li>
+<li><span class="pill planned">Planned</span><span>Intended or designed. Not built, and no date is promised.</span></li>
+</ul>
+<div class="grid three">
+<div class="panel status-col"><h3><span class="pill built">Built</span></h3><ul class="status-list"><li><b>The Brief, in groups</b><span>Needs you, Waiting on, Not sure, FYI, and a set-aside group for newsletters, receipts and no-reply mail.</span></li><li><b>Needs you, capped</b><span>Seven items by default. You can change the number in Settings.</span></li><li><b>Calendar clash warnings</b><span>Overlaps, travel time, wrong day, back-to-back and double-booking, with Keep both / Move one.</span></li><li><b>Batch archive with Undo</b><span>Archive the archive-ready mail in one batch. Each item gets a receipt and its own Undo.</span></li><li><b>"What I archived" and "What I did"</b><span>Lists of what Tessa did, newest first, built from receipts only.</span></li><li><b>A 60-minute undo window</b><span>For archives and for standing instructions.</span></li><li><b>Standing instructions</b><span>Say a wish once and it becomes a rule on trial. Rules Tessa infers are offered once and do nothing until you accept.</span></li><li><b>Attention budget, with reasons</b><span>By default eight alerts a day, four in the tray at once, and quiet from 10 PM to 7 AM. Lines Tessa starts herself also have an hourly cap. Held alerts are listed with the reason. Notifications are not yet proven on a test phone.</span></li><li><b>Follow-ups and deadlines</b><span>A sweep that looks for replies you owe, deadlines in email and calendar clashes.</span></li><li><b>Learning from corrections</b><span>Each correction is kept as one lesson. The newest wins, and your own rule beats anything inferred.</span></li><li><b>Confirmation for anything outward</b><span>Send and delete are confirmed against the exact terms shown to you. Paying and buying are not switched on.</span></li></ul></div>
+<div class="panel status-col"><h3><span class="pill testing">In testing</span></h3><ul class="status-list"><li><b>Drafting and sending email</b><span>Drafting and send-on-tap are built. The send path has not yet been proven on a test phone.</span></li><li><b>Text messages</b><span>Sorting texts and drafting replies is built. Not yet proven on a test phone.</span></li><li><b>Notification noise filter</b><span>Built, and running in watch-only mode: it records what it would do and touches nothing.</span></li><li><b>Working while the app is closed</b><span>Code exists to judge notifications with the app closed. Not yet proven.</span></li><li><b>Server watch for Gmail and Calendar</b><span>Built and passing its own tests. Not deployed.</span></li><li><b>Docs and sheets in Google Drive</b><span>Draft first, nothing created until you approve. Drive has not yet been proven on a test phone.</span></li><li><b>Unsubscribe offers</b><span>Built, but they only appear for senders Tessa files quietly, and quiet filing is switched off by default. If you say no, she waits 14 days before asking again.</span></li><li><b>Switching between accounts</b><span>Not yet proven on a test phone.</span></li><li><b>Overnight research delivered by morning</b><span>Parts are built and switched off. The morning delivery is still a design.</span></li></ul></div>
+<div class="panel status-col"><h3><span class="pill planned">Planned</span></h3><ul class="status-list"><li><b>Google verification and security assessment</b><span>Required before any public launch. Not yet submitted.</span></li><li><b>A public release</b><span>There is no store listing, no download and no release date.</span></li><li><b>Self-starting timers and recurring work</b><span>Timers, schedules and monitoring that run with the phone off.</span></li><li><b>A voice agent</b><span>Spoken conversation that can also take actions.</span></li><li><b>Smart-home tidy-up</b><span>Finding dead devices and stale routines and proposing one cleanup. An idea we are keeping alive, not scheduled.</span></li><li><b>A paid tier</b><span>Intended, but nothing is on sale and no pricing has been announced.</span></li></ul></div>
+</div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer"><ul>
+<li><a href="./">Home</a></li>
+<li><a href="features">Features</a></li>
+<li><a href="features#status">Built, testing, planned</a></li>
+<li><a href="tessa">Tessa</a></li>
+<li><a href="privacy">Privacy policy</a></li>
+<li><a href="terms">Terms of service</a></li>
+</ul></nav>
+<p>Force 10 is an Android assistant app. The assistant is named Tessa. App cards shown on this site are illustrations with made-up example content, not screenshots.</p></div>
+</footer>
+
+</body>
+</html>
