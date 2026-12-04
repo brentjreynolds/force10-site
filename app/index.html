@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Force 10 live demo</title>
+<style>
+html,body{margin:0;height:100%;background:#05080f;color:#dbe7f5;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+#gate{display:flex;flex-direction:column;gap:12px;width:min(320px,100%)}
+h1{margin:0;font-size:22px;letter-spacing:.12em}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #1f6f8b;background:#0b1624;color:#fff}
+button{background:#22d3ee;color:#04202a;font-weight:700;cursor:pointer}
+#err{color:#f87171;min-height:1.2em;font-size:14px}
+#phone{display:none;width:412px;height:915px;max-width:100vw;max-height:calc(100vh - 56px);border:10px solid #111a29;border-radius:38px;overflow:hidden;box-shadow:0 20px 60px #000a;background:#05080f}
+#phone iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:480px){#phone{border:0;border-radius:0;width:100vw;height:100vh;max-height:none}.note{display:none}}
+.note{font-size:12px;opacity:.65;text-align:center;max-width:420px}
+</style></head><body><div class="wrap">
+<form id="gate"><h1>FORCE 10</h1><div>Live demo. Enter the access code.</div>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Access code" autofocus>
+<button type="submit">Open</button><div id="err"></div></form>
+<div id="phone"></div>
+<div class="note" id="note" style="display:none">Demo build of the real Force 10 app running in your browser. All people, mail and events shown are invented sample data. Some phone-only features are placeholders.</div>
+</div>
+<script>
+const H="ed2db369ff29c8eb161458ad0ecaf9a597015e52d61a1c5507558ad052d39442";
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function open(){document.getElementById('gate').style.display='none';const p=document.getElementById('phone');p.style.display='block';document.getElementById('note').style.display='block';p.innerHTML='<iframe src="f/" allow="clipboard-write"></iframe>'}
+try{if(sessionStorage.getItem('f10ok')===H)open()}catch(e){}
+document.getElementById('gate').addEventListener('submit',async e=>{e.preventDefault();const h=await sha(document.getElementById('pw').value.trim());if(h===H){try{sessionStorage.setItem('f10ok',H)}catch(e){}open()}else document.getElementById('err').textContent='That code did not work.'});
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://bdqnhrnvdmdjcbidinuy.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Connect an account</title>
+<style>body{font:17px system-ui,sans-serif;margin:0;padding:20px;max-width:30rem;margin:auto;color:#1b1b1b}
+@media(prefers-color-scheme:dark){body{background:#151515;color:#eee}input{background:#222;color:#eee}}
+input,button{width:100%;box-sizing:border-box;font:inherit;padding:12px;margin:6px 0 14px;border:1px solid #888;border-radius:8px}
+button{background:#1a5fd1;color:#fff;border:0}button[disabled]{opacity:.5}#c{padding:12px;border-radius:8px;background:rgba(128,128,128,.15)}</style></head>
+<body><h2 id="h">Connect an account</h2><p id="c">Loading…</p>
+<form id="f" hidden autocomplete="off"><label>Email or username<input id="u" autocomplete="off" required></label>
+<label>Password<input id="p" type="password" autocomplete="off" required></label>
+<button id="b">Allow and store</button></form><p id="m"></p>
+<script>
+const API='https://bdqnhrnvdmdjcbidinuy.supabase.co/functions/v1/credential-vault';
+const tok=new URLSearchParams(location.hash.slice(1)).get('t');
+history.replaceState(null,'',location.pathname); // the token leaves the address bar and history
+const $=id=>document.getElementById(id), H=()=>({authorization:'Invite '+tok,'content-type':'application/json'});
+(async()=>{try{const r=await fetch(API+'/invite-info',{headers:H()});if(!r.ok)throw 0;const i=await r.json();
+$('h').textContent='Connect '+i.service+' at '+i.host;$('c').textContent=i.consent;$('f').hidden=false;}
+catch{$('c').textContent='This link has expired or was already used. Ask Tessa for a new one.';}})();
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;
+try{const r=await fetch(API+'/grant',{method:'POST',headers:H(),body:JSON.stringify({username:$('u').value,secret:$('p').value})});
+$('u').value='';$('p').value='';
+if(r.ok){$('f').hidden=true;$('c').textContent='Stored. You can close this page. Revoke any time from Tessa.';}
+else{$('m').textContent=r.status===409?'This link was already used. Ask Tessa for a new one.':'Could not store it. Ask Tessa for a new link.';}}
+catch{$('m').textContent='Network problem. Ask Tessa for a new link.';$('b').disabled=false;}};
+</script></body></html>

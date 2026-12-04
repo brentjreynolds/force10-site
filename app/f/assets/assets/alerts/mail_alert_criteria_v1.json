@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "about": "What Tessa watches for in new email. Every row states what QUALIFIES; there are no exclusion rows, and the only exclusions are the owner's own spoken bans. Edit this table to change what alerts Brent; no code change is needed. The model only answers the fact questions below. These rows and the alert_at number decide. A cross-check is a second look: when its 'when' conditions hold and the email names dates, Tessa reads the named source (the calendar) around those dates and the model answers a few more fact questions, which rows score like any other fact. Every row and cross-check also carries origin (the example and reasoning that led to it), status (active or retired) and iterations (what replaced what and whether it scored better or worse). Tessa never reads origin or iterations. Retired entries stay here as a record and the loader skips them, so they cost nothing at run time. headline_fact names the text fact whose answer leads each alert (who or what it is about, then the change); the subject is only the fallback. Status 'pending' means the rule is written and virtual-tested but the input it needs is not wired yet; the loader skips it like a retired one. The virtual test: 20 examples, one stand-in model answer set per stage, rule counts 20, 11, 8, 6 (final).",
+  "alert_at": 3,
+  "digest_at": 1,
+  "headline_fact": "headline",
+  "facts": [
+    {
+      "id": "hours_until_time",
+      "type": "number",
+      "ask": "If the email says something happens at a specific date or time (practice, meeting, deadline, pickup), how many hours from now is that? null if no such time."
+    },
+    {
+      "id": "changes_existing_plan",
+      "type": "bool",
+      "ask": "Does it change, cancel, move or correct something already planned (time, place, date, amount)?"
+    },
+    {
+      "id": "reply_needed_by_hours",
+      "type": "number",
+      "ask": "If it asks for an answer or action by a time, how many hours from now? null if no deadline."
+    },
+    {
+      "id": "money_amount_usd",
+      "type": "number",
+      "ask": "The largest money amount in US dollars it offers, asks for or reports. null if none."
+    },
+    {
+      "id": "needs_action_from_owner",
+      "type": "bool",
+      "ask": "Is a person (not an automated system) expecting Brent to do or decide something?"
+    },
+    {
+      "id": "is_bulk_or_promo",
+      "type": "bool",
+      "ask": "Is it a newsletter, marketing, receipt, social notification or other automated bulk mail?"
+    },
+    {
+      "id": "dates_mentioned",
+      "type": "dates",
+      "ask": "Every calendar date (YYYY-MM-DD) the email says something moves to, starts on or is scheduled for. Empty list if none. Use the received date to resolve words like Wednesday."
+    },
+    {
+      "id": "context_matches",
+      "type": "list",
+      "ask": "Which context ids from the context list does this email clearly relate to? Empty list if none."
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "ask": "One short line (under 100 characters) that starts with who or what this is about (a person, team, event or account) and then says what changed or what is needed. Do not repeat the subject line or the sender's address. Example form: 'Haylie's KC Surf team: training moved to Paragon Wednesday'. null if you cannot say."
+    }
+  ],
+  "rows": [
+    {
+      "id": "soon_event",
+      "label": "Something happens soon",
+      "fact": "hours_until_time",
+      "op": "between",
+      "value": 0.5,
+      "value2": 48,
+      "weight": 2,
+      "origin": "Initial table, Nov 18. Brent asked why Tessa missed Dot's heads-up about Haley's practice change: a time within the next two days is the first thing Dot treats as urgent.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "plan_change",
+      "label": "A plan changed",
+      "fact": "changes_existing_plan",
+      "op": "eq",
+      "value": true,
+      "weight": 2,
+      "origin": "Initial table, Nov 18. Haley practice-change email: a change to something already planned is the core of what Dot flagged. Duet example 6 shows the limit: a change that alters nothing Brent must do should stay quiet. Open item, not yet built.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "deadline_soon",
+      "label": "An answer is due soon",
+      "fact": "reply_needed_by_hours",
+      "op": "between",
+      "value": 0.25,
+      "value2": 48,
+      "weight": 2,
+      "origin": "Initial table, Nov 18. Dot and Duet both lead with things due soon (Fire TV return, Safe Gatherings renewal).",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "big_money",
+      "label": "Large money amount",
+      "fact": "money_amount_usd",
+      "op": "gte",
+      "value": 1000,
+      "weight": 2,
+      "origin": "Initial table, Nov 18. Large amounts are timely whatever else the mail says; no Dot example yet, kept as a general guard.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "person_expects_you",
+      "label": "A person expects action from you",
+      "fact": "needs_action_from_owner",
+      "op": "eq",
+      "value": true,
+      "weight": 1,
+      "origin": "Initial table, Nov 18. Dot separates a person waiting on Brent from automated mail.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "your_world",
+      "label": "About something you care about",
+      "fact": "context_matches",
+      "op": "count_gte",
+      "value": 1,
+      "weight": 1,
+      "origin": "Initial table, Nov 18. Dot ties mail to Brent's standing things (Haley soccer, Backpacks, the cruise); the contexts list names them.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "calendar_conflict",
+      "label": "Conflicts with your calendar",
+      "fact": "calendar_relation",
+      "op": "eq",
+      "value": "conflicts",
+      "weight": 3,
+      "offer": "These disagree. Which one is right?",
+      "origin": "Dot, Bruce schedule email, Nov 18. A new email and an existing calendar item had no shared ID, yet Dot treated them as one event: events one day apart are probably the same event with one date wrong, since nobody schedules two such events back to back. So any dated claim that disagrees with the calendar is a conflict, and neither side is assumed true. See calendar_check_v3.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "calendar_missing",
+      "label": "Not on your calendar",
+      "fact": "calendar_relation",
+      "op": "eq",
+      "value": "missing",
+      "weight": 3,
+      "offer": "Add it to your calendar?",
+      "origin": "Dot, Corey Gaunt training change, Nov 18, and Safe Gatherings and Google trial credit (catalogue rows 8 and 14). The email states a date and the calendar has nothing: that absence is itself a disagreement worth showing.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "bulk_mail",
+      "label": "Bulk or automated mail",
+      "fact": "is_bulk_or_promo",
+      "op": "eq",
+      "value": true,
+      "weight": -3,
+      "origin": "Initial table, Nov 18. Dot stays quiet on promotions and receipts. Known gap: Dot's CAPS address correction (catalogue row 11) came from a newsletter, so this row may hide real dated claims. Virtual test Nov 18: automated notices that carry a consequence (Amazon return, Safe Gatherings, vendor notice) scored 0 because this -3 cancelled a 3-point rule. The consequence rules therefore weigh 6, enough to beat it.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Not yet scored on the example set."
+        }
+      ]
+    },
+    {
+      "id": "e01",
+      "label": "e01",
+      "fact": "e01",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do the records show a trip or flight that implies Brent needs a place to stay, with no booking shown?",
+      "origin": "Row 1 and 20, Duet: no Miami hotel for the Friday 10:20 PM landing, repeated daily with a shrinking countdown.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: missing_expected, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "label": "e02",
+      "fact": "e02",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "away_window",
+      "ask": "Does the item have a return or drop-off deadline that falls while the records show Brent is away?",
+      "origin": "Row 2, Duet and Dot: Fire TV Stick return due at UPS Nov 27, mid-cruise.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: away_window. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "label": "e03",
+      "fact": "e03",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "open_commitment",
+      "ask": "Is it a task Brent started that stopped, with no later attempt and no result?",
+      "origin": "Row 3, Duet: the Elgin founders trace stalled Nov 11 and was never retried.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: open_commitment. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "label": "e04",
+      "fact": "e04",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does a document mark the same thing both built and not built?",
+      "origin": "Row 4, Duet: a new audit file marks history and tasks both built and not built.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: conflict_between_records, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "label": "e05",
+      "fact": "e05",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does the item report a new class or room that the records show at zero?",
+      "origin": "Row 5, Duet and Dot: Bud Cornelius mail adds a Rogers kindergarten room the workbook counts at 0.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: conflict_between_records, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "label": "e06",
+      "fact": "e06",
+      "op": "eq",
+      "value": true,
+      "weight": -6,
+      "status": "retired",
+      "replaced_by": "no_consequence",
+      "ask": "Does it only change a head count that no rule or decision depends on?",
+      "origin": "Row 6, Duet: three other kindergarten rosters dropped but bags unchanged; 'does not matter unless you set a rule'.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: no_consequence. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "label": "e07",
+      "fact": "e07",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do the records show only preview files where a final file is needed before something is made?",
+      "origin": "Row 7, Duet: only preview PDFs exist for 11/18, the count can still change.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: missing_expected, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "label": "e08",
+      "fact": "e08",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "away_window",
+      "ask": "Does an approval or renewal lapse soon, with Brent away for part of the time before it lapses?",
+      "origin": "Row 8, Duet: Safe Gatherings approval lapses Dec 7 and Brent is away Nov 21-28.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: away_window. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "label": "e09",
+      "fact": "e09",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "open_commitment",
+      "ask": "Is this the last scheduled run of a recurring task before Brent leaves, with no recent changes?",
+      "origin": "Row 9, Duet: the Nov 18 trial close is the last fill before Brent flies.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: open_commitment. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "label": "e10",
+      "fact": "e10",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do two calendar entries leave no gap or overlap on the same day?",
+      "origin": "Row 10, Duet: Wednesday fill runs until 6 and Haylie's CAPS open house starts at 6.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: dated_claim_vs_calendar, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "label": "e11",
+      "fact": "e11",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does an address in the item differ from what two independent sources say?",
+      "origin": "Row 11, Dot: CAPS address in the newsletter (148th) differs from the CAPS site and district page (149th); Dot corrected three calendar events.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: conflict_between_records, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "label": "e12",
+      "fact": "e12",
+      "op": "eq",
+      "value": true,
+      "weight": -3,
+      "status": "retired",
+      "replaced_by": "interest_digest",
+      "ask": "Is it an interesting detail tied to Brent's trip or hobbies, with nothing to decide?",
+      "origin": "Row 12, Dot: Elgin Cathedral detail and a SpaceX launch time, nothing to decide.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: interest_digest. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "label": "e13",
+      "fact": "e13",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "away_window",
+      "ask": "Is it a notice about a device or service at home that could fail while Brent is away?",
+      "origin": "Row 13, Dot: Glentronics says a security update disconnected the Eby Wi-Fi module; check before leaving.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: away_window. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "label": "e14",
+      "fact": "e14",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does the item state a cutoff date in wording that contradicts itself or is unclear?",
+      "origin": "Row 14, Dot: Google Cloud trial credit ends 'after' Nov 16 but also 'upgrade before' Nov 16.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: dated_claim_vs_calendar, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "label": "e16",
+      "fact": "e16",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does the item move an event to a day that the calendar shows as a different activity?",
+      "origin": "Row 16, Dot: Bruce's schedule moves deliveries to Wed 12/16; the calendar shows a fill that day and the delivery on Thursday.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: conflict_between_records, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "label": "e17",
+      "fact": "e17",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Does the item change where a recurring child activity happens, with nothing on the calendar for it?",
+      "origin": "Row 17, Dot: Corey Gaunt moves Haylie's training to Paragon and Bluhawk; nothing on the calendar.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: dated_claim_vs_calendar, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "label": "e19",
+      "fact": "e19",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "open_commitment",
+      "ask": "Is there an approval waiting on Brent with a due time today?",
+      "origin": "Row 19, Duet: the trial close passed at 1,822 bags and waits on Brent's Accept before 4 PM.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: open_commitment. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "label": "e21",
+      "fact": "e21",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "work_in_progress_news",
+      "ask": "Does a finding say something must be fixed before the next planned step?",
+      "origin": "Row 21, Duet: Deep Feature's review says fix the repeat-action bug before browser writes are built.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: work_in_progress_news. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "label": "e22",
+      "fact": "e22",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "work_in_progress_news",
+      "ask": "Does mail show that a task Brent started is complete?",
+      "origin": "Row 22, Duet: Amazon shows the Alexa remote dropped off and refunded, ready to mark done.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: work_in_progress_news. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "e24",
+      "label": "e24",
+      "fact": "e24",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do two figures for the same measure in the same product disagree?",
+      "origin": "Row 24, Duet: overnight QA found the time hero says 15.9 hours while the detail page says 13.3.",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 0 (one rule per example, 20 rules): fired on its own example in the virtual test, 20 of 20. Merged later: conflict_between_records, then records_disagree. Retired so the table does not drift back to a one-example rule."
+        }
+      ]
+    },
+    {
+      "id": "conflict_between_records",
+      "label": "conflict_between_records",
+      "fact": "conflict_between_records",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do two records, or two parts of one record, say different things about the same date, time, place, count or figure?",
+      "origin": "Merge of e04, e05, e11, e16, e24 (see their origins).",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 1 (11 rules, 20 of 20 alerted, own rule fired 19 of 20). Merged again at stage 3."
+        }
+      ]
+    },
+    {
+      "id": "missing_expected",
+      "label": "missing_expected",
+      "fact": "missing_expected",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Do the records lack something that the item says, or the plans imply, should exist by now, including a final version where only a draft or preview exists?",
+      "origin": "Merge of e01, e07 (see their origins).",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 1. Merged again at stage 3."
+        }
+      ]
+    },
+    {
+      "id": "dated_claim_vs_calendar",
+      "label": "dated_claim_vs_calendar",
+      "fact": "dated_claim_vs_calendar",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "retired",
+      "replaced_by": "records_disagree",
+      "ask": "Compare the item's dated claims with the calendar. Is there a disagreement: the calendar has something different, nothing, or something overlapping or leaving no gap?",
+      "origin": "Merge of e10, e14, e17 (see their origins).",
+      "iterations": [
+        {
+          "version": 0,
+          "note": "Stage 2 (8 rules, 20 of 20 alerted, own rule fired 19 of 20). Merged again at stage 3."
+        }
+      ]
+    },
+    {
+      "id": "records_disagree",
+      "label": "records disagree",
+      "fact": "records_disagree",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "pending",
+      "ask": "Compare what the item claims or implies with the listed records (or two parts of the same record). Is there a disagreement: they say something different, lack something that should exist (including a final version where only a draft exists), or overlap or leave no gap?",
+      "needs_source": "calendar, workbook, documents, web",
+      "origin": "Stage 3 merge of conflict_between_records, missing_expected and dated_claim_vs_calendar: examples 1, 4, 5, 7, 10, 11, 14, 16, 17 and 24. Dot's reasoning in the Bruce case: two items with no shared ID, one day apart, are probably one event with a wrong date. The calendar is only one kind of record; calendar_check_v3 is this rule for the calendar and mail. Pending for workbooks, documents, web pages and reports.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    },
+    {
+      "id": "away_window",
+      "label": "away window",
+      "fact": "away_window",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "pending",
+      "ask": "Does Brent's upcoming absence change what he should do about this: something that needs doing before he leaves, or that could go wrong or fall due while he is away?",
+      "needs_source": "absence windows from the calendar",
+      "origin": "Examples 2, 8 and 13 (Fire TV return, Safe Gatherings, Eby pump notice): the same mail would not be urgent if Brent were home. Version 1 asked only what lands while he is away and missed examples 4 and 8 in the test; the wording now covers 'before he leaves'.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    },
+    {
+      "id": "open_commitment",
+      "label": "open commitment",
+      "fact": "open_commitment",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "pending",
+      "ask": "Is this about something Brent has already started or is waiting on, where the news is that it is due, stalled or about to be needed?",
+      "needs_source": "Brent's own tasks and approvals",
+      "origin": "Examples 3, 9 and 19 (stalled Elgin trace, last fill before travel, trial close waiting for Accept before 4 PM). Duet raises these from Brent's own chats and tasks, not from mail.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    },
+    {
+      "id": "work_in_progress_news",
+      "label": "work in progress news",
+      "fact": "work_in_progress_news",
+      "op": "eq",
+      "value": true,
+      "weight": 6,
+      "status": "pending",
+      "ask": "Does it report news about something Brent has started or planned: finished, blocked, or needing a change before the next step?",
+      "needs_source": "Brent's own tasks and build plans",
+      "origin": "Examples 21 and 22 (fix the repeat-action bug before browser writes; Alexa return ready to mark done). Merged from two stage-1 rules.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    },
+    {
+      "id": "no_consequence",
+      "label": "no consequence",
+      "fact": "no_consequence",
+      "op": "eq",
+      "value": true,
+      "weight": -6,
+      "status": "pending",
+      "ask": "Does it change only a detail (a count, name or number) that nothing in the records says Brent must act on, decide or recalculate because of it?",
+      "needs_source": "workbook and Brent's rules",
+      "origin": "Example 6 (Duet: three rosters dropped, 'does not matter unless you set a rule'). Silence is a rule too. The first wording let the test alert on this example; this wording is the one that held.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    },
+    {
+      "id": "interest_digest",
+      "label": "interest digest",
+      "fact": "interest_digest",
+      "op": "eq",
+      "value": true,
+      "weight": -3,
+      "status": "pending",
+      "ask": "Is it an item of interest tied to Brent's trip or hobbies, with no deadline and nothing to decide?",
+      "needs_source": "trip and interests",
+      "origin": "Example 12 (Dot: Elgin Cathedral detail, SpaceX launch time). Never an alert; belongs in an optional daily note.",
+      "iterations": [
+        {
+          "version": 3,
+          "note": "Final stage of the virtual test (6 rules): 20 of 20 alerted or stayed quiet as expected, and each example's own rule fired, 20 of 20. A 5-rule version that merged open_commitment and work_in_progress_news kept 20 of 20 alerts but dropped own-rule coverage for two examples (8 and 14), so it was not adopted. Written and tested, not yet wired: its input source is not in the closed-app path."
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "haley_soccer",
+      "label": "Haley's soccer club (Surf)",
+      "hints": [
+        "Haley",
+        "Surf",
+        "soccer",
+        "practice",
+        "coach"
+      ]
+    },
+    {
+      "id": "force10",
+      "label": "Force 10 / Tessa / Foundry, Brent's company and app",
+      "hints": [
+        "Force 10",
+        "Foundry",
+        "Tessa",
+        "acquire",
+        "invest"
+      ]
+    },
+    {
+      "id": "backpacks",
+      "label": "Backpacks for Hunger and its schools",
+      "hints": [
+        "Backpacks",
+        "Rogers",
+        "Welborn",
+        "tubs",
+        "bag count"
+      ]
+    },
+    {
+      "id": "family",
+      "label": "Brent's family and household",
+      "hints": [
+        "Haley",
+        "family",
+        "school",
+        "doctor",
+        "appointment"
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "Brent's cruise and travel",
+      "hints": [
+        "cruise",
+        "flight",
+        "boarding",
+        "check-in",
+        "itinerary"
+      ]
+    }
+  ],
+  "cross_checks": [
+    {
+      "id": "calendar_check_v1",
+      "status": "retired",
+      "replaced_by": "calendar_check_v2",
+      "origin": "First cross-check, Nov 18, built from the Haley practice-change miss: only emails that change an existing plan were compared with the calendar.",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Retired. Too narrow: Brent pointed out that a dated claim need not be a plan change (Amazon return due mid-cruise, Safe Gatherings renewal, Google trial credit). Paper score on the example set: about 3 of the 6 expected passes (Bruce, Corey, Rogers room). Worse than v2 and v3."
+        }
+      ]
+    },
+    {
+      "id": "calendar_check_v2",
+      "status": "retired",
+      "replaced_by": "calendar_check_v3",
+      "origin": "Brent 11-18 18:34: any email with a date he might need to attend should be checked against the calendar, asking whether to add it and whether it conflicts.",
+      "iterations": [
+        {
+          "version": 2,
+          "note": "Retired. Still gated on a model guess that he might attend, and it treated the calendar as the truth. Brent's correction: the calendar can be wrong and the newer email right, so neither is assumed. Paper score: about 4 of 6. Better than v1, worse than v3."
+        }
+      ]
+    },
+    {
+      "id": "calendar_check_v3",
+      "when": [
+        {
+          "fact": "is_bulk_or_promo",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "needs": "dates_mentioned",
+      "source": "calendar",
+      "window_days": 1,
+      "note_fact": "calendar_note",
+      "facts": [
+        {
+          "id": "calendar_relation",
+          "type": "choice",
+          "choices": [
+            "matches",
+            "missing",
+            "conflicts",
+            "unclear"
+          ],
+          "ask": "Neither the email nor the calendar is assumed to be correct. Compare each dated claim in the email (what happens, when, where) with the calendar records. matches = the calendar already says the same; missing = the email claims something on a date and the calendar has nothing for it; conflicts = the calendar says something different about the same thing (other day, time or place) or the claim overlaps another entry; unclear = the records do not settle it."
+        },
+        {
+          "id": "calendar_note",
+          "type": "text",
+          "ask": "One or two short sentences giving BOTH versions side by side: what the email says, and what the calendar entry says (title and time) or that the calendar has nothing. Then a lean, for example 'the email is newer and from the organizer, so it is probably right', but never state either as settled. null if relation is matches or unclear."
+        }
+      ],
+      "status": "active",
+      "origin": "Dot, Bruce schedule email, Nov 18. A new email and an existing calendar item had no shared ID, yet Dot treated them as one event: events one day apart are probably the same event with one date wrong, since nobody schedules two such events back to back. So any dated claim that disagrees with the calendar is a conflict, and neither side is assumed true. See calendar_check_v3.",
+      "iterations": [
+        {
+          "version": 3,
+          "replaces": "calendar_check_v2",
+          "note": "Brent 11-18: neither the calendar nor the email is assumed true. Any dated claim in a non-bulk email is compared with the calendar. A claim the calendar lacks counts as a disagreement. Tessa shows both versions with a lean and asks which is right. Paper-scored on the 17-example set (docs in proactive/DOT-DUET-EXAMPLE-CORPUS-20261118-R1.md): 6 of 6 expected passes; the two Dot examples (Bruce, Corey) were run with a stand-in model and both passed. Better than v1 and v2."
+        }
+      ]
+    }
+  ],
+  "watches": [
+    {
+      "id": "sender_watch",
+      "label": "Mail from someone you named",
+      "qualifies": "A new email whose sender matches a name or address you asked Tessa to watch, received after you asked. Reported once per email.",
+      "origin": "Dot trigger 3, Nov 19: watch for mail from a named sender.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Code and tests written; creating a watch by voice is not wired yet."
+        },
+        {
+          "version": 2,
+          "note": "Wired Nov 19: created by voice through the reply-watch action, model yes/no and open-item probe connected. Not yet run on a device."
+        }
+      ]
+    },
+    {
+      "id": "until_it_happens",
+      "label": "Watching until it happens",
+      "qualifies": "A new email after you asked, which the model answers yes to for your one question (for example: has the refund been issued?). Reports once, then the watch closes; it also closes at its end date.",
+      "origin": "Dot trigger 2, Nov 19: one-time checks such as the Amazon refund.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Code and tests written; the model yes/no source is not wired yet."
+        },
+        {
+          "version": 2,
+          "note": "Wired Nov 19: created by voice through the reply-watch action, model yes/no and open-item probe connected. Not yet run on a device."
+        }
+      ]
+    },
+    {
+      "id": "open_item_recheck",
+      "label": "Open item changed",
+      "qualifies": "An open item you asked Tessa to keep an eye on whose state differs from the last look, looked at about once an hour. The first look only records the starting state. No change means no post.",
+      "origin": "Dot trigger 1, Nov 19: quiet hourly recheck of open items that posts only on a change.",
+      "status": "active",
+      "iterations": [
+        {
+          "version": 1,
+          "note": "Initial row. Code and tests written; the state probe for an open item is not wired yet."
+        },
+        {
+          "version": 2,
+          "note": "Wired Nov 19: created by voice through the reply-watch action, model yes/no and open-item probe connected. Not yet run on a device."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1110 @@
+{
+  "schema": 1,
+  "registry_version": "time_saved_registry_v1",
+  "notes": "B12 time-saved registry (AirBoss Track B, 2026-10-20). One row per governed action type. rate_kind names the factory grid rate row (rate.<kind>, assets/formulas/factory_grid_v2.json) that prices the credit: rates live ONLY in the grid and My rates, never here. evidence: decider = an existing verified-effect decider credits it (deciders names it); receipt_done = the time-saved receipt observer credits a Done phone-action receipt at rate_kind; open_slot = saves time but is not wired yet (logged uncredited); none = no time saved by design. A new type registers by adding a row; an unregistered type logs F10_TIME_SAVED uncredited. receipt_done rows may name a qualifier: a typed check the owning feature registers with the receipt observer (none registered = nothing credits).",
+  "rows": [
+    {
+      "action_type": "phone_action.call_contact",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "phoneCallPlaced",
+      "deciders": [
+        "kCallPlacedCredit"
+      ],
+      "rule": "Dialer accepted the call AND the phone was in service AND (when readable) the call log shows the outgoing call."
+    },
+    {
+      "action_type": "phone_action.open_texts",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.draft_text_reply",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "draftSourceGroundedReply",
+      "deciders": [
+        "kPlanSmsLedgerCredits"
+      ],
+      "rule": "B11: the draft goes into the thread's one text box (authoredBy tessa). The SMS credit path already credits it: the first Tessa version as draftSourceGroundedReply and each later Tessa version as reviseDraft (sms:<thread>:draft:<lifecycle>:v<n>); the arrow-tap send credits textReplySent (B12 option C, factory_grid_v2; sendPrepared when no version is Tessa's). The receipt observer must never credit it again (lane302)."
+    },
+    {
+      "action_type": "phone_action.find_email",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.open_calendar_day",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.create_calendar_event",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "calendarEventFromSource",
+      "deciders": [
+        "kCalendarCreateCredit"
+      ],
+      "rule": "The verified create carries exactly one verified-action evidence id (event read back)."
+    },
+    {
+      "action_type": "phone_action.run_capability",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Routed per capability: each capability.<name> row decides."
+    },
+    {
+      "action_type": "phone_action.save_lesson",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "durableLesson",
+      "deciders": [
+        "LessonCaptured"
+      ],
+      "rule": "The lesson was durably captured (LessonCaptured with an authorization)."
+    },
+    {
+      "action_type": "phone_action.forget_memory",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.update_memory",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.list_memories",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.capture_item",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.open_brief_item",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.send_brief_item",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "emailReplySent",
+      "deciders": [
+        "kExecuteEmailSendWorkflow"
+      ],
+      "rule": "Send item N as is: _sendEmailDraftDirect runs kExecuteEmailSendWorkflow, the same verified send path as capability.send_approved_reply, which records email.reply_sent (emailReplySent, B12 option C) for the Tessa-prepared draft after provider read-back. The receipt observer must never credit it again (lane302 audit)."
+    },
+    {
+      "action_type": "phone_action.fetch_more_email",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.undo_last",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Undo reverses the earlier credit (ActivityLedgerWriter.reverseTimeGenerated); it earns nothing itself."
+    },
+    {
+      "action_type": "phone_action.archive_sender_group",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "bulkArchive",
+      "deciders": [
+        "kVerifiedBulkArchiveMemberActionIds"
+      ],
+      "rule": "One bulkArchive row citing only the read-back-verified member archives; per email at the single-archive rate (R2)."
+    },
+    {
+      "action_type": "phone_action.list_recent_actions",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.add_interrupt_rule",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.remove_interrupt_rule",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.list_interrupt_rules",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.change_setting",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.list_settings",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.tune_proactivity",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.dismiss_item",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.snooze_item",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.mute_source",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.set_timer",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "shortReminder",
+      "deciders": [
+        "onTimerCreated"
+      ],
+      "rule": "The timer was created by TimerService (onCreated, keyed by the timer id)."
+    },
+    {
+      "action_type": "phone_action.set_alarm",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "shortReminder",
+      "deciders": [
+        "clockAlarms"
+      ],
+      "rule": "The phone clock-app alarm change was verified by ClockAlarmService (onEffect, keyed by the alarm ref)."
+    },
+    {
+      "action_type": "phone_action.change_alarm",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "shortReminder",
+      "deciders": [
+        "clockAlarms"
+      ],
+      "rule": "The phone clock-app alarm change was verified by ClockAlarmService (onEffect, keyed by the alarm ref)."
+    },
+    {
+      "action_type": "phone_action.delete_alarm",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "shortReminder",
+      "deciders": [
+        "clockAlarms"
+      ],
+      "rule": "The phone clock-app alarm change was verified by ClockAlarmService (onEffect, keyed by the alarm ref)."
+    },
+    {
+      "action_type": "phone_action.set_phone_level",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "appOperation",
+      "deciders": [
+        "deviceControls"
+      ],
+      "rule": "A ringer, volume, brightness or auto-rotate change was verified by DeviceControlService (onEffect)."
+    },
+    {
+      "action_type": "phone_action.set_flashlight",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "appOperation",
+      "deciders": [
+        "deviceControls"
+      ],
+      "rule": "The flashlight or Do Not Disturb change was verified by DeviceControlService (onEffect)."
+    },
+    {
+      "action_type": "phone_action.set_dnd",
+      "source": "phone_action",
+      "evidence": "decider",
+      "rate_kind": "appOperation",
+      "deciders": [
+        "deviceControls"
+      ],
+      "rule": "The flashlight or Do Not Disturb change was verified by DeviceControlService (onEffect)."
+    },
+    {
+      "action_type": "phone_action.open_phone_panel",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Only opens a phone screen (panel, contact form or camera); the owner finishes it there, so no work is done for them yet."
+    },
+    {
+      "action_type": "phone_action.add_contact",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Only opens a phone screen (panel, contact form or camera); the owner finishes it there, so no work is done for them yet."
+    },
+    {
+      "action_type": "phone_action.take_photo",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Only opens a phone screen (panel, contact form or camera); the owner finishes it there, so no work is done for them yet."
+    },
+    {
+      "action_type": "phone_action.commission_overnight",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Starts or restores something the owner opted into; credited by the work it produces, never by the start."
+    },
+    {
+      "action_type": "phone_action.restore_data",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Starts or restores something the owner opted into; credited by the work it produces, never by the start."
+    },
+    {
+      "action_type": "phone_action.cancel_timer",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.report_bug",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.add_briefing_rule",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.remove_briefing_rule",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.list_briefing_rules",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.steer_brief",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.respond_to_proposal",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "The owner answer itself; the accepted proposal credits through its own row."
+    },
+    {
+      "action_type": "phone_action.app_control",
+      "source": "phone_action",
+      "evidence": "receipt_done",
+      "rate_kind": "appOperation",
+      "qualifier": "app_operation",
+      "rule": "B12 option C (factory_grid_v2): one verified AP1 Done receipt for an app operation earns appOperation once (time-saved:<receiptId>). AP1 reports Done only when the effect was verified on screen; refused, unavailable, needs-confirmation and outcome-unknown earn nothing. The app_operation qualifier (app_operation_credit.dart) admits a goal (pilot, an open with a goal), a step the owner asked for (tap, type), a notification button or a confirmed prepared step, never reads, navigation or bookkeeping, and never a run whose effect another path credits (typed arg credited_by, e.g. the B11 RCS send through AP1 credits textReplySent only)."
+    },
+    {
+      "action_type": "phone_action.app_usage_query",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.app_operation_query",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.forward_email",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.remove_list_item",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.list_items",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.follow_up",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.learn_app_alias",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "phone_action.media_control",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.email_self",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "d-comms-gmail email_self. On this tree it is the F10_COMMS_DEMO-off path: an honest unavailable line. Nothing is prepared or sent, so no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.draft_email",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "R36 draft_email. It only puts a sendable card in the thread; nothing is sent by the action, so no work is credited here. A later tap on Send is its own event."
+    },
+    {
+      "action_type": "phone_action.ask_choice",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "R36 ask_choice. It only draws a choice card; the user's tap is a new request. No work is credited here."
+    },
+    {
+      "action_type": "phone_action.catch_up_messages",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.quiet_catchup",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: going through what came in while the phone was quiet (show, or handle all as recommended) saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "phone_action.propose_brief_items",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Proposals only; an accepted item credits through its own row."
+    },
+    {
+      "action_type": "capability.refresh_living_brief",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "capability.summarize_attention_emails",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "attentionSummary",
+      "deciders": [
+        "kAttentionSummaryCredit",
+        "AttentionSummaryCreditTracker"
+      ],
+      "rule": "Once per request, only after a useful roll-up is saved in Tessa's thread."
+    },
+    {
+      "action_type": "capability.prepare_all_replies",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "draftSourceGroundedReply",
+      "deciders": [
+        "kSavedDraftCredit"
+      ],
+      "rule": "Each draft earns when the saved draft reads back unsent with exactly the drafted body."
+    },
+    {
+      "action_type": "capability.prepare_reply",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "draftSourceGroundedReply",
+      "deciders": [
+        "kSavedDraftCredit"
+      ],
+      "rule": "The saved draft reads back unsent with exactly the drafted body."
+    },
+    {
+      "action_type": "capability.review_draft",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "capability.approve_draft",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "The approval itself; the send it allows credits through capability.send_approved_reply."
+    },
+    {
+      "action_type": "capability.revise_draft",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "reviseDraft",
+      "deciders": [
+        "kSavedDraftCredit"
+      ],
+      "rule": "The saved revision reads back unsent with exactly the revised body."
+    },
+    {
+      "action_type": "capability.hold_email",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "emailHold",
+      "deciders": [
+        "kEmailHoldCredit"
+      ],
+      "rule": "The held id reads back from the persisted held set; once per email."
+    },
+    {
+      "action_type": "capability.archive_email",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "completedArchiveDisposition",
+      "deciders": [
+        "kFoundryAdmitPersistedArchiveTimes"
+      ],
+      "rule": "Archive completion is decided by an independent Gmail label read-back (one archive engine)."
+    },
+    {
+      "action_type": "capability.send_approved_reply",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "emailReplySent",
+      "deciders": [
+        "kExecuteEmailSendWorkflow"
+      ],
+      "rule": "A completedVerified send with a verified receipt (provider read-back). B12 option C (factory_grid_v2): a Tessa-authored draft's send records emailReplySent (2.50 on top of its 2.50 draft); any other body keeps sendPrepared."
+    },
+    {
+      "action_type": "capability.update_calendar_event",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "calendarEventUpdate",
+      "deciders": [
+        "kCalendarMutationCredit"
+      ],
+      "rule": "The mutation workflow returns completedVerified with the event read back."
+    },
+    {
+      "action_type": "capability.delete_calendar_event",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "calendarEventDelete",
+      "deciders": [
+        "kCalendarMutationCredit"
+      ],
+      "rule": "The mutation workflow returns completedVerified with the delete read back."
+    },
+    {
+      "action_type": "capability.add_list_item",
+      "source": "capability",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "capability.update_list_item",
+      "source": "capability",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "capability.complete_list_item",
+      "source": "capability",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "capability.create_open_loop",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "openLoopCreate",
+      "deciders": [
+        "LoopOpened"
+      ],
+      "rule": "The open loop the user asked for was durably created."
+    },
+    {
+      "action_type": "capability.close_open_loop",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "openLoopResolve",
+      "deciders": [
+        "LoopResolved"
+      ],
+      "rule": "The open loop was durably resolved."
+    },
+    {
+      "action_type": "capability.create_mission",
+      "source": "capability",
+      "evidence": "decider",
+      "rate_kind": "missionOpen",
+      "deciders": [
+        "MissionOpened"
+      ],
+      "rule": "A durable Mission was formed from a typed mission turn."
+    },
+    {
+      "action_type": "capability.update_mission",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Configuration or bookkeeping: changes how Tessa behaves, not work done for the user."
+    },
+    {
+      "action_type": "capability.cancel_mission",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "A cancelled Mission settles without credit; only MissionSettled on completion credits credit.missionClose."
+    },
+    {
+      "action_type": "capability.verify_action",
+      "source": "capability",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "capability.unsubscribe_email",
+      "source": "capability",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind."
+    },
+    {
+      "action_type": "credit.inspectClassify",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "inspectClassify",
+      "deciders": [
+        "kWriteInspectClassify"
+      ],
+      "rule": "The bound email object was built for the owner (inspect: userInstruction, keyed by message id)."
+    },
+    {
+      "action_type": "credit.usefulSummary",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "usefulSummary",
+      "deciders": [
+        "kUsefulSummaryCredit"
+      ],
+      "rule": "A summary with its own gist was posted and saved in Tessa's thread; once per email."
+    },
+    {
+      "action_type": "credit.completedArchiveDisposition",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "completedArchiveDisposition",
+      "deciders": [
+        "kFoundryAdmitPersistedArchiveTimes"
+      ],
+      "rule": "A user-authorized archive completed and read back; provider state alone never earns."
+    },
+    {
+      "action_type": "credit.disposition_archive_single",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "disposition_archive_single",
+      "deciders": [
+        "EmailDispositionRouter"
+      ],
+      "rule": "Single-email archive disposition stamped by the email workflow after read-back."
+    },
+    {
+      "action_type": "credit.disposition_handle_single",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "disposition_handle_single",
+      "deciders": [
+        "EmailDispositionRouter"
+      ],
+      "rule": "Single-email handle disposition stamped by the email workflow."
+    },
+    {
+      "action_type": "credit.bulkArchive",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "bulkArchive",
+      "deciders": [
+        "kVerifiedBulkArchiveMemberActionIds",
+        "kFoundryAdmitPersistedBulkArchiveTimes"
+      ],
+      "rule": "One row per batch citing only read-back-verified members; per email x count."
+    },
+    {
+      "action_type": "credit.labelApplyStandalone",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "labelApplyStandalone",
+      "deciders": [
+        "EmailWorkflowDeps"
+      ],
+      "rule": "A standalone label was applied and read back."
+    },
+    {
+      "action_type": "credit.labelCreateNew",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "labelCreateNew",
+      "deciders": [
+        "kWriteLabelCreateNew"
+      ],
+      "rule": "A new label was created."
+    },
+    {
+      "action_type": "credit.bulkClassifyHomogeneous",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "bulkClassifyHomogeneous",
+      "deciders": [
+        "EmailBulkClassificationReceipt"
+      ],
+      "rule": "A bulk classification receipt with the successful message ids."
+    },
+    {
+      "action_type": "credit.bulkClassifyMixed",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "bulkClassifyMixed",
+      "deciders": [
+        "EmailBulkClassificationReceipt"
+      ],
+      "rule": "A bulk classification receipt with the successful message ids."
+    },
+    {
+      "action_type": "credit.draftSourceGroundedReply",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "draftSourceGroundedReply",
+      "deciders": [
+        "kSavedDraftCredit",
+        "kPlanSmsLedgerCredits"
+      ],
+      "rule": "Email: the saved draft reads back unsent with the drafted body. SMS: the first Tessa-authored version of a lifecycle."
+    },
+    {
+      "action_type": "credit.reviseDraft",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "reviseDraft",
+      "deciders": [
+        "kSavedDraftCredit",
+        "kPlanSmsLedgerCredits"
+      ],
+      "rule": "A saved Tessa-authored revision (email read-back, or a later SMS version)."
+    },
+    {
+      "action_type": "credit.sendPrepared",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "sendPrepared",
+      "deciders": [
+        "kPlanSmsLedgerCredits",
+        "kExecuteEmailSendWorkflow"
+      ],
+      "rule": "A completedVerified send with a verified receipt (provider read-back or delivery callback) of a body Tessa did not author: an SMS whose versions are all the owner's, or a non-Tessa email body. B12 option C: a Tessa-authored send earns emailReplySent / textReplySent instead; rows frozen as sendPrepared before factory_grid_v2 stay as they are."
+    },
+    {
+      "action_type": "credit.calendarEventFromSource",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "calendarEventFromSource",
+      "deciders": [
+        "kCalendarCreateCredit"
+      ],
+      "rule": "The verified create carries exactly one verified-action evidence id."
+    },
+    {
+      "action_type": "credit.shortReminder",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "shortReminder",
+      "deciders": [
+        "onTimerCreated"
+      ],
+      "rule": "A timer or reminder was created (keyed by its id)."
+    },
+    {
+      "action_type": "credit.deleteDismiss",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "deleteDismiss",
+      "deciders": [
+        "kWriteDeleteDismissResolved"
+      ],
+      "rule": "A delete or dismiss resolved."
+    },
+    {
+      "action_type": "credit.waitingOnAdd",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "waitingOnAdd",
+      "deciders": [
+        "EmailDispositionRouter"
+      ],
+      "rule": "A waiting-on item was added by the email disposition router."
+    },
+    {
+      "action_type": "credit.durableLesson",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "durableLesson",
+      "deciders": [
+        "LessonCaptured"
+      ],
+      "rule": "The lesson was durably captured."
+    },
+    {
+      "action_type": "credit.missionOpen",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "missionOpen",
+      "deciders": [
+        "MissionOpened"
+      ],
+      "rule": "A durable Mission was formed."
+    },
+    {
+      "action_type": "credit.missionClose",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "missionClose",
+      "deciders": [
+        "MissionSettled"
+      ],
+      "rule": "The Mission transactions all settled and it durably closed."
+    },
+    {
+      "action_type": "credit.openLoopCreate",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "openLoopCreate",
+      "deciders": [
+        "LoopOpened"
+      ],
+      "rule": "The open loop the user asked for was durably created."
+    },
+    {
+      "action_type": "credit.openLoopResolve",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "openLoopResolve",
+      "deciders": [
+        "LoopResolved"
+      ],
+      "rule": "The open loop was durably resolved."
+    },
+    {
+      "action_type": "credit.phoneCallPlaced",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "phoneCallPlaced",
+      "deciders": [
+        "kCallPlacedCredit"
+      ],
+      "rule": "Dialer accepted, in service, and (when readable) in the call log."
+    },
+    {
+      "action_type": "credit.calendarEventUpdate",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "calendarEventUpdate",
+      "deciders": [
+        "kCalendarMutationCredit"
+      ],
+      "rule": "completedVerified with the event read back."
+    },
+    {
+      "action_type": "credit.calendarEventDelete",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "calendarEventDelete",
+      "deciders": [
+        "kCalendarMutationCredit"
+      ],
+      "rule": "completedVerified with the delete read back."
+    },
+    {
+      "action_type": "credit.emailHold",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "emailHold",
+      "deciders": [
+        "kEmailHoldCredit"
+      ],
+      "rule": "The held id reads back from the persisted held set."
+    },
+    {
+      "action_type": "credit.attentionSummary",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "attentionSummary",
+      "deciders": [
+        "kAttentionSummaryCredit"
+      ],
+      "rule": "A useful roll-up delivered in Tessa's thread; once per request."
+    },
+    {
+      "action_type": "credit.emailReplySent",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "emailReplySent",
+      "deciders": [
+        "kExecuteEmailSendWorkflow",
+        "kVerifiedEmailSendActivityType"
+      ],
+      "rule": "B12 option C (factory_grid_v2): a completedVerified send of a Tessa-authored email draft, with a verified receipt (provider read-back): the Brief prepared send, Send item N, send_approved_reply, the Workspace and the Live Inbox sends. Credited instead of sendPrepared; with the 2.50 draft, 5.00."
+    },
+    {
+      "action_type": "credit.textReplySent",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "textReplySent",
+      "deciders": [
+        "kPlanSmsLedgerCredits"
+      ],
+      "rule": "B12 option C (factory_grid_v2): a completedVerified SMS send (provider read-back or delivery callback) whose lifecycle has at least one Tessa-authored version, once per lifecycle. Credited instead of sendPrepared; with the 2.50 draft, 3.00. A send already credited as sendPrepared is never credited again."
+    },
+    {
+      "action_type": "credit.appOperation",
+      "source": "credit",
+      "evidence": "decider",
+      "rate_kind": "appOperation",
+      "deciders": [
+        "kAppOperationCreditQualifier"
+      ],
+      "rule": "B12 option C (factory_grid_v2): one verified AP1 Done receipt the app_operation qualifier admits, credited by the time-saved receipt observer (phone_action.app_control, receipt_done)."
+    },
+    {
+      "action_type": "slot.research_project",
+      "source": "slot",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. B12 proposes 10 min per completed research project."
+    },
+    {
+      "action_type": "slot.report_generated",
+      "source": "slot",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. B12 proposes 10 min per generated report."
+    },
+    {
+      "action_type": "phone_action.open_drive_file",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.find_drive_files",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.read_sheet_range",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.list_drive_folder",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.create_google_doc",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Creates a document at the owner's request but no minutes are credited until its time value is measured."
+    },
+    {
+      "action_type": "phone_action.set_constraint",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.search_mail",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.get_message",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.resolve_person",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.time_bounds",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.search_calendar",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Read-only or navigation: shows or finds something; no work is done for the user."
+    },
+    {
+      "action_type": "phone_action.backup_data",
+      "source": "phone_action",
+      "evidence": "none",
+      "rate_kind": null,
+      "rule": "Bookkeeping: protects data, does not do work for the user. No minutes; set a rate row in the grid (My rates) to credit it later."
+    },
+    {
+      "action_type": "phone_action.waiting_on_email",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    },
+    {
+      "action_type": "phone_action.archive_brief_group",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    },
+    {
+      "action_type": "phone_action.accept_brief_recommendations",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    },
+    {
+      "action_type": "phone_action.stop_waiting",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    },
+    {
+      "action_type": "phone_action.create_lock",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    },
+    {
+      "action_type": "phone_action.watch_reply",
+      "source": "phone_action",
+      "evidence": "open_slot",
+      "rate_kind": null,
+      "rule": "Open slot: a verified effect that saves the user time but has no rate row yet. Logged F10_TIME_SAVED uncredited until a row assigns a rate_kind. Minutes come from the grid / My rates when a rate_kind is assigned, never from this table."
+    }
+  ]
+}

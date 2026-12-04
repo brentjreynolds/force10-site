@@ -1,0 +1,925 @@
+{
+  "schema_version": "0.2.0",
+  "profiles": {
+    "baseline": {
+      "description": "All modular Tessa behavior instructions OFF.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_candidate_r2": {
+      "description": "All behavior modules AUTO; applicability decides what enters each reasoning directive.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "all_force_stress": {
+      "description": "All modules FORCE. Stress test only; not a normal runtime profile.",
+      "module_modes": {
+        "B01": "force",
+        "B02": "force",
+        "B03": "force",
+        "B04": "force",
+        "B05": "force",
+        "B06": "force",
+        "B07": "force",
+        "B08": "force",
+        "B09": "force",
+        "B10": "force",
+        "B11": "force",
+        "B12": "force",
+        "B13": "force",
+        "B14": "force",
+        "B15": "force"
+      }
+    },
+    "B01_force": {
+      "description": "Isolate B01: all other modules OFF; B01 FORCE.",
+      "module_modes": {
+        "B01": "force",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B01": {
+      "description": "Ablation: all AUTO except B01 OFF.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B02_force": {
+      "description": "Isolate B02: all other modules OFF; B02 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "force",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B02": {
+      "description": "Ablation: all AUTO except B02 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "off",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B03_force": {
+      "description": "Isolate B03: all other modules OFF; B03 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "force",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B03": {
+      "description": "Ablation: all AUTO except B03 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "off",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B04_force": {
+      "description": "Isolate B04: all other modules OFF; B04 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "force",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B04": {
+      "description": "Ablation: all AUTO except B04 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "off",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B05_force": {
+      "description": "Isolate B05: all other modules OFF; B05 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "force",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B05": {
+      "description": "Ablation: all AUTO except B05 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "off",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B06_force": {
+      "description": "Isolate B06: all other modules OFF; B06 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "force",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B06": {
+      "description": "Ablation: all AUTO except B06 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "off",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B07_force": {
+      "description": "Isolate B07: all other modules OFF; B07 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "force",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B07": {
+      "description": "Ablation: all AUTO except B07 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "off",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B08_force": {
+      "description": "Isolate B08: all other modules OFF; B08 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "force",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B08": {
+      "description": "Ablation: all AUTO except B08 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "off",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B09_force": {
+      "description": "Isolate B09: all other modules OFF; B09 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "force",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B09": {
+      "description": "Ablation: all AUTO except B09 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "off",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B10_force": {
+      "description": "Isolate B10: all other modules OFF; B10 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "force",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B10": {
+      "description": "Ablation: all AUTO except B10 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "off",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B11_force": {
+      "description": "Isolate B11: all other modules OFF; B11 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "force",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B11": {
+      "description": "Ablation: all AUTO except B11 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "off",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B12_force": {
+      "description": "Isolate B12: all other modules OFF; B12 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "force",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B12": {
+      "description": "Ablation: all AUTO except B12 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "off",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B13_force": {
+      "description": "Isolate B13: all other modules OFF; B13 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "force",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "full_minus_B13": {
+      "description": "Ablation: all AUTO except B13 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "off",
+        "B14": "auto",
+        "B15": "auto"
+      }
+    },
+    "B14_force": {
+      "description": "Isolate B14: all other modules OFF; B14 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "force",
+        "B15": "off"
+      }
+    },
+    "full_minus_B14": {
+      "description": "Ablation: all AUTO except B14 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "off",
+        "B15": "auto"
+      }
+    },
+    "B15_force": {
+      "description": "Isolate B15: all other modules OFF; B15 FORCE.",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "force"
+      }
+    },
+    "full_minus_B15": {
+      "description": "Ablation: all AUTO except B15 OFF.",
+      "module_modes": {
+        "B01": "auto",
+        "B02": "auto",
+        "B03": "auto",
+        "B04": "auto",
+        "B05": "auto",
+        "B06": "auto",
+        "B07": "auto",
+        "B08": "auto",
+        "B09": "auto",
+        "B10": "auto",
+        "B11": "auto",
+        "B12": "auto",
+        "B13": "auto",
+        "B14": "auto",
+        "B15": "off"
+      }
+    },
+    "pair_B02_B03": {
+      "description": "Focused interaction profile: B02, B03",
+      "module_modes": {
+        "B01": "off",
+        "B02": "force",
+        "B03": "force",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B03_B04": {
+      "description": "Focused interaction profile: B03, B04",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "force",
+        "B04": "force",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B03_B14": {
+      "description": "Focused interaction profile: B03, B14",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "force",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "force",
+        "B15": "off"
+      }
+    },
+    "pair_B04_B09": {
+      "description": "Focused interaction profile: B04, B09",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "force",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "force",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B04_B15": {
+      "description": "Focused interaction profile: B04, B15",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "force",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "force"
+      }
+    },
+    "pair_B05_B08": {
+      "description": "Focused interaction profile: B05, B08",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "force",
+        "B06": "off",
+        "B07": "off",
+        "B08": "force",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B06_B13": {
+      "description": "Focused interaction profile: B06, B13",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "force",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "force",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B07_B09": {
+      "description": "Focused interaction profile: B07, B09",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "force",
+        "B08": "off",
+        "B09": "force",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "off"
+      }
+    },
+    "pair_B08_B14": {
+      "description": "Focused interaction profile: B08, B14",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "force",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "force",
+        "B15": "off"
+      }
+    },
+    "pair_B12_B15": {
+      "description": "Focused interaction profile: B12, B15",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "force",
+        "B13": "off",
+        "B14": "off",
+        "B15": "force"
+      }
+    },
+    "proactive_core": {
+      "description": "Focused interaction profile: B01, B02, B03, B05, B08, B13, B14, B15",
+      "module_modes": {
+        "B01": "force",
+        "B02": "force",
+        "B03": "force",
+        "B04": "off",
+        "B05": "force",
+        "B06": "off",
+        "B07": "off",
+        "B08": "force",
+        "B09": "off",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "force",
+        "B14": "force",
+        "B15": "force"
+      }
+    },
+    "prepared_friction_reduction": {
+      "description": "Focused interaction profile: B03, B04, B05, B09, B15",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "force",
+        "B04": "force",
+        "B05": "force",
+        "B06": "off",
+        "B07": "off",
+        "B08": "off",
+        "B09": "force",
+        "B10": "off",
+        "B11": "off",
+        "B12": "off",
+        "B13": "off",
+        "B14": "off",
+        "B15": "force"
+      }
+    },
+    "recovery_and_truth": {
+      "description": "Focused interaction profile: B06, B10, B13, B14",
+      "module_modes": {
+        "B01": "off",
+        "B02": "off",
+        "B03": "off",
+        "B04": "off",
+        "B05": "off",
+        "B06": "force",
+        "B07": "off",
+        "B08": "off",
+        "B09": "off",
+        "B10": "force",
+        "B11": "off",
+        "B12": "off",
+        "B13": "force",
+        "B14": "force",
+        "B15": "off"
+      }
+    }
+  }
+}

@@ -1,0 +1,1160 @@
+{
+  "schema": 1,
+  "grid_version": "factory_grid_v2",
+  "effective_from": "2026-10-21T00:00:00.000Z",
+  "rows": [
+    {
+      "id": "minutes_generated",
+      "label": "Minutes Generated",
+      "status": "active",
+      "version": 1,
+      "expression": "sum(ledger.minutes where verified and not reversed and provenance == 'real' and within(at, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "minutes",
+      "format": "minutes2",
+      "consumers": [
+        "cockpit.hero.hours_generated#minutes_subtitle",
+        "brief.minutes_generated_row"
+      ],
+      "notes": "R1: each row's frozen minutes ARE the rate; no attention or burden term exists in the catalog. R2: batch rows carry per-item rate x count. R3: reversed (undone) rows are excluded. Rolling 30 days, the same window as hours_generated."
+    },
+    {
+      "id": "hours_generated",
+      "label": "Hours Generated",
+      "status": "active",
+      "version": 1,
+      "expression": "sum(ledger.minutes where verified and not reversed and provenance == 'real' and within(at, window_days * 1d)) / minutes_per_hour",
+      "params": {
+        "window_days": 30,
+        "minutes_per_hour": 60
+      },
+      "unit": "hours",
+      "format": "approx_hours1",
+      "consumers": [
+        "cockpit.hero.hours_generated",
+        "cockpit.hero.hours_generated.detail",
+        "brief.hours_generated_row",
+        "voice.cockpit_spoken.hours"
+      ],
+      "notes": "Window: rolling 30 days. The inventory found 30d, all-time, 14d and 7d copies (I1). The production Cockpit hero card renders canonical M02 over the selected 30-day period (production_metric_runtime selected_30d_period), so the corpus keeps 30 days. Voice (always 0.0 today, I2) and the all-time container fallback must read this row in phase 2."
+    },
+    {
+      "id": "time_on_signal_protected",
+      "label": "Time on Signal Protected",
+      "status": "open",
+      "version": 1,
+      "expression": "unknown",
+      "params": {},
+      "unit": "minutes",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.time_on_signal_protected"
+      ],
+      "notes": "R5: the attention subtraction is removed and the card comes off the Cockpit. The formula is open (retired) until the owner defines a replacement without subtraction."
+    },
+    {
+      "id": "signal_efficiency",
+      "label": "Signal Efficiency",
+      "status": "open",
+      "version": 1,
+      "expression": "unknown",
+      "params": {},
+      "unit": "percent",
+      "format": "percent0",
+      "consumers": [
+        "cockpit.hero.signal_efficiency"
+      ],
+      "notes": "D3: retired with Time on Signal Protected. Under R1 net equals gross, so net/gross is always 100% and carries no information."
+    },
+    {
+      "id": "operational_velocity",
+      "label": "Operational Velocity",
+      "status": "active",
+      "version": 1,
+      "expression": "velocity_base + sum(ledger.minutes where verified and not reversed and provenance == 'real' and today(at)) / workday_minutes * 100",
+      "params": {
+        "velocity_base": 100,
+        "workday_minutes": 480
+      },
+      "unit": "index",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.operational_velocity",
+        "cockpit.hero.operational_velocity.detail"
+      ],
+      "notes": "Register formula: 100 + today's minutes / 480 x 100, local civil today from the facts' clock and zone. The V8 7d/prior-7d ratio is a different formula and is not used. The trend (I3) is not part of this row."
+    },
+    {
+      "id": "handling_speed",
+      "label": "Handling Speed",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where within(handledAt, window_days * 1d)) / max(sum(emails.handlingMinutes where within(handledAt, window_days * 1d)), floor_minutes) * 60",
+      "params": {
+        "window_days": 30,
+        "floor_minutes": 1
+      },
+      "unit": "emails/hour",
+      "format": "decimal1",
+      "consumers": [
+        "cockpit.handling_speed",
+        "cockpit.handling_speed.detail"
+      ],
+      "notes": "D4: emails handled per hour (register). Unknown when any handled email in the window has no handling interval (the sum reads a missing value), matching today's reducer."
+    },
+    {
+      "id": "verification_rate",
+      "label": "Verification Rate",
+      "status": "active",
+      "version": 1,
+      "expression": "count(actions where within(enteredExecutionAt, window_days * 1d) and has(verifiedAt)) / count(actions where within(enteredExecutionAt, window_days * 1d)) * 100",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "percent",
+      "format": "percent0",
+      "consumers": [
+        "cockpit.hero.verification_rate",
+        "cockpit.hero.verification_rate.detail"
+      ],
+      "notes": "Entered execution = executing, verifying, completedVerified, failedRecoverable, failedTerminal; the catalog sets enteredExecutionAt only for those, so queued/approved/cancelled/superseded never count (I5). Verified requires a receipt bound to the action. No entered actions = divide by zero = unknown."
+    },
+    {
+      "id": "transactions_completed_14d",
+      "label": "Transactions Completed (14 days)",
+      "status": "active",
+      "version": 1,
+      "expression": "count(transactions where status == 'completed' and last_days(completedAt, window_days))",
+      "params": {
+        "window_days": 14
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.transactions_completed",
+        "cockpit.operational_output.transactions_series"
+      ],
+      "notes": "14 civil days (today + 13 prior) on the facts' clock, not rolling 336 h (I4). completedAt is the immutable completion time, never updatedAt. The Operational Output series (F4) is this row per civil day."
+    },
+    {
+      "id": "completed_verified_activity",
+      "label": "Completed Verified Activity",
+      "status": "active",
+      "version": 1,
+      "expression": "count(actions where within(verifiedAt, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [],
+      "notes": "Distinct governed actions verified with a bound receipt in the last 30 days. No surface displays it today."
+    },
+    {
+      "id": "permissioned_actions",
+      "label": "Permissioned Actions",
+      "status": "active",
+      "version": 1,
+      "expression": "count(authorities where state == 'active' and (not has(expiresAt) or expiresAt > now))",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.permissioned_actions"
+      ],
+      "notes": "Active, unrevoked, unexpired standing authorities. Routine events, approvals and receipts never count. Replaces the fallback that ignored expiry (F10)."
+    },
+    {
+      "id": "missions_completed_14d",
+      "label": "Missions Completed (14 days)",
+      "status": "active",
+      "version": 1,
+      "expression": "count(missions where status in ['completed', 'resolved'] and last_days(completedAt, window_days))",
+      "params": {
+        "window_days": 14
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.missions_accomplished",
+        "cockpit.operational_output.missions_series",
+        "cockpit.bottom.missions_completed"
+      ],
+      "notes": "14 civil days. completedAt is the real completion time, never updatedAt (I9). Both surfaces that read it today stay bound to this one row so they agree (F2). F3 is open: the bottom 'Completed' card may belong to missions_completed (lifetime) instead."
+    },
+    {
+      "id": "active_missions",
+      "label": "Active Missions",
+      "status": "active",
+      "version": 1,
+      "expression": "count(missions where status in ['active', 'in_progress', 'waiting', 'blocked'] and unresolved)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.bottom.active_missions",
+        "cockpit.bottom.active_missions.detail_list",
+        "brief.bottom_line.missions"
+      ],
+      "notes": "One predicate for the card, its detail list and the Brief Bottom Line (which is always 0 today, I12)."
+    },
+    {
+      "id": "missions_completed",
+      "label": "Missions Completed",
+      "status": "active",
+      "version": 1,
+      "expression": "count(missions where status in ['completed', 'resolved'] and has(completedAt))",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [],
+      "notes": "Lifetime, as the register says when no period is declared (the old engine used 30 days, I11). Candidate binding for cockpit.bottom.missions_completed (F3, owner to decide)."
+    },
+    {
+      "id": "open_loops",
+      "label": "Open Loops",
+      "status": "active",
+      "version": 1,
+      "expression": "count(openLoops where status in ['active', 'waiting'])",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.bottom.open_loops",
+        "cockpit.bottom.open_loops.drilldown",
+        "brief.bottom_line.open_loops",
+        "tessa.live_brief"
+      ],
+      "notes": "Active or waiting loops. The producer must emit WAITING for waiting loops (I19)."
+    },
+    {
+      "id": "waiting_on",
+      "label": "Waiting On",
+      "status": "active",
+      "version": 1,
+      "expression": "count(objects where state == 'waiting_on' and not terminal)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.bottom.waiting_on",
+        "cockpit.bottom.waiting_on.detail_list",
+        "brief.bottom_line.waiting_on"
+      ],
+      "notes": "One population (I8): operational objects (email, SMS, and any family the catalog admits) in WAITING_ON. The card, its fallback, the Brief Bottom Line and the detail list all read this row."
+    },
+    {
+      "id": "watch_list",
+      "label": "Watch List",
+      "status": "active",
+      "version": 1,
+      "expression": "count(objects where state in ['watch', 'monitoring'] and not terminal)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.bottom_line.watch"
+      ],
+      "notes": "Operational objects in WATCH or MONITORING. Standing Topics are counted by standing_topics, not here."
+    },
+    {
+      "id": "lessons_learned",
+      "label": "Lessons Learned",
+      "status": "active",
+      "version": 1,
+      "expression": "force10_lessons + mission_lessons",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.lessons_learned",
+        "lessons.detail_screen"
+      ],
+      "notes": "Register: Force10_Lessons + Mission_Lessons. A formula over two formula ids."
+    },
+    {
+      "id": "force10_lessons",
+      "label": "Force 10 Lessons",
+      "status": "active",
+      "version": 1,
+      "expression": "count(lessons where active and scope == 'global')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.force10_lessons",
+        "lessons.detail_screen"
+      ],
+      "notes": "Durable-active, promoted, unsuperseded global lessons."
+    },
+    {
+      "id": "mission_lessons",
+      "label": "Mission Lessons",
+      "status": "active",
+      "version": 1,
+      "expression": "count(lessons where active and scope == 'mission')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.mission_lessons",
+        "lessons.detail_screen"
+      ],
+      "notes": "Durable-active Mission-scoped lessons. The producer must supply a real missionId (I19)."
+    },
+    {
+      "id": "trained_operations",
+      "label": "Trained Operations",
+      "status": "active",
+      "version": 1,
+      "expression": "count(operations where successes >= min_observations and regression == 'pass' and active)",
+      "params": {
+        "min_observations": 3
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.hero.trained_operations"
+      ],
+      "notes": "The promotion minimum (N = 3 verified successes) moved from code into this grid param."
+    },
+    {
+      "id": "workflow_seeds",
+      "label": "Workflow Seeds",
+      "status": "active",
+      "version": 1,
+      "expression": "count(seeds where state in ['candidate', 'qualifying'])",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [],
+      "notes": "No surface; the card is retired by doctrine."
+    },
+    {
+      "id": "standing_topics",
+      "label": "Standing Topics",
+      "status": "active",
+      "version": 1,
+      "expression": "count(topics where status == 'active')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.bottom.standing_topics",
+        "cockpit.bottom.standing_topics.detail_list",
+        "brief.bottom_line.standing_topics"
+      ],
+      "notes": "Active topics only. Moved-to-waiting and closed topics are excluded (I11, I12)."
+    },
+    {
+      "id": "todays_focus",
+      "label": "Today's Focus",
+      "status": "active",
+      "version": 1,
+      "expression": "count(focus where today(focusDay) and state == 'active' and actionable)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.bottom.todays_focus",
+        "tessa.workspace.todays_focus"
+      ],
+      "notes": "Selections for today's civil day on the facts' clock. Computed but not displayed today (F5)."
+    },
+    {
+      "id": "signal_gate_immediate",
+      "label": "Signal Gate: Immediate",
+      "status": "active",
+      "version": 1,
+      "expression": "count(signals where gate == 'immediate' and not terminal)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.signal_gate.inbox_signal#immediate_chip",
+        "cockpit.signal_gate.bucket_screen"
+      ],
+      "notes": "Every live (non-terminal) IMMEDIATE signal. The old 30-day window on the last state change dropped still-live signals. Source unavailable = unknown for all three chips alike (I18)."
+    },
+    {
+      "id": "signal_gate_briefing",
+      "label": "Signal Gate: Briefing",
+      "status": "active",
+      "version": 1,
+      "expression": "count(signals where gate == 'briefing' and not terminal)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.signal_gate.inbox_signal#briefing_chip",
+        "cockpit.signal_gate.bucket_screen"
+      ],
+      "notes": "Every live (non-terminal) BRIEFING signal. Same window change as signal_gate_immediate."
+    },
+    {
+      "id": "signal_gate_processed",
+      "label": "Signal Gate: Processed",
+      "status": "active",
+      "version": 1,
+      "expression": "count(signals where gate == 'processed' and not processedReversed and within(processedAt, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.signal_gate.inbox_signal#processed_chip",
+        "cockpit.signal_gate.bucket_screen"
+      ],
+      "notes": "Processed in the last 30 days and not reversed. Unknown when the signal source is unavailable, the same as the other two chips (I18)."
+    },
+    {
+      "id": "noise_filtered",
+      "label": "Noise Filtered",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where noise and handledBy == 'standing' and not attentionObserved and within(handledAt, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.noise_filtered",
+        "cockpit.noise_filtered.detail",
+        "tessa.inbox_zero_receipt#handled_without_attention"
+      ],
+      "notes": "Informational mail auto-archived by a standing rule without user attention, not undone and not a false positive. Tessa's 'handled without attention' line must read this row (I16)."
+    },
+    {
+      "id": "inbox_signal",
+      "label": "Inbox Signal",
+      "status": "active",
+      "version": 1,
+      "expression": "if(count(emails where cohort and within(classifiedAt, window_days * 1d)) == 0, 0, count(emails where cohort and consequential and within(classifiedAt, window_days * 1d)) / count(emails where cohort and within(classifiedAt, window_days * 1d)) * 100)",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "percent",
+      "format": "percent0",
+      "consumers": [
+        "cockpit.signal_gate.inbox_signal"
+      ],
+      "notes": "Consequential share of the classified cohort. 'consequential' is derived from the canonical Brief state, not the frozen first-seen bucket group (I15). Empty cohort = 0; source unavailable = unknown."
+    },
+    {
+      "id": "emails_handled_7d",
+      "label": "Emails Handled (7 days)",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where within(handledAt, window_days * 1d))",
+      "params": {
+        "window_days": 7
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.emails_handled_7d",
+        "cockpit.emails_handled_7d.evidence",
+        "tessa.inbox_zero_receipt#emails_handled_7d"
+      ],
+      "notes": "Distinct emails with a valid, un-reversed disposition in the last 7 days. A batch of N counts N (R2, I13)."
+    },
+    {
+      "id": "handled_emails",
+      "label": "Handled Emails",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where within(handledAt, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [],
+      "notes": "Alias population of emails_handled_7d over the card's declared period (30 days)."
+    },
+    {
+      "id": "emails_prepared",
+      "label": "Emails Prepared",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where draftReady and briefState != 'cleared')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.live_signals.emails_prepared",
+        "tessa.live_signals",
+        "brief.emails_prepared_drilldown"
+      ],
+      "notes": "D1/R6: reply drafts only, a summary plus a suggested reply drafted and awaiting accept in the Living Brief. Current Brief state, no period. The pill must not fall back to another population (F9)."
+    },
+    {
+      "id": "new_attention",
+      "label": "New Attention",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where briefState == 'new_attention')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.needs_your_attention#email_half",
+        "tessa.inbox_zero_receipt#surfaced"
+      ],
+      "notes": "Canonical Brief state NEW_ATTENTION (archive-ready rows are not counted here)."
+    },
+    {
+      "id": "waiting_emails",
+      "label": "Waiting Emails",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where briefState in ['waiting_on', 'watch'])",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.waiting_on#email_half"
+      ],
+      "notes": "Canonical Brief state WAITING_ON or WATCH."
+    },
+    {
+      "id": "informational_emails",
+      "label": "Informational Emails",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where briefState == 'informational')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.email_other"
+      ],
+      "notes": "Canonical Brief state INFORMATIONAL, current (no 30-day classification window). The Brief header for this population is mislabeled 'Archive Ready' today (I14)."
+    },
+    {
+      "id": "emails_to_review",
+      "label": "Emails to Review",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where briefState == 'to_review')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.email_review",
+        "tessa.inbox_zero_receipt#unresolved",
+        "cockpit.signal_gate.unresolved_chip"
+      ],
+      "notes": "Canonical Brief state TO_REVIEW."
+    },
+    {
+      "id": "inbox_zero",
+      "label": "Inbox Zero",
+      "status": "active",
+      "version": 1,
+      "expression": "if(count(emails where cohort and consequential and within(classifiedAt, window_days * 1d)) == 0, empty_value, count(emails where cohort and consequential and within(classifiedAt, window_days * 1d) and (within(handledAt, window_days * 1d) or (count_preserved_as_done == 1 and briefState in ['waiting_on', 'watch']))) / count(emails where cohort and consequential and within(classifiedAt, window_days * 1d)) * 100)",
+      "params": {
+        "window_days": 30,
+        "empty_value": 100,
+        "count_preserved_as_done": 1
+      },
+      "unit": "percent",
+      "format": "percent0",
+      "consumers": [
+        "cockpit.inbox_zero",
+        "tessa.inbox_zero_receipt"
+      ],
+      "notes": "Dispositioned share of consequential cohort emails. Whether waiting/watch emails count as done is the grid param count_preserved_as_done (1 = today's behavior, I17). Empty = 100; source unavailable = unknown."
+    },
+    {
+      "id": "archive_ready_emails",
+      "label": "Archive Ready Emails",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where briefState == 'archive_ready')",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.email_archive_ready"
+      ],
+      "notes": "Canonical Brief state ARCHIVE_READY (includes archive in progress). One 'Archive Ready' header (I14)."
+    },
+    {
+      "id": "handled_automatically",
+      "label": "Handled Automatically",
+      "status": "active",
+      "version": 1,
+      "expression": "count(emails where handledBy == 'standing' and not attentionObserved and within(handledAt, window_days * 1d))",
+      "params": {
+        "window_days": 30
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "brief.handled_for_you"
+      ],
+      "notes": "Valid dispositions under standing authority with no user attention. The Brief 'Handled for You' section must read this row or be renamed (I7)."
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "status": "active",
+      "version": 1,
+      "expression": "count(calendar where not cancelled and next_days(start, end, window_days))",
+      "params": {
+        "window_days": 7
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.live_signals.events",
+        "tessa.live_brief#events"
+      ],
+      "notes": "Events overlapping today through the next 7 civil days (same as next_7_days by construction). V8 said 8 days plus in-progress; owner to settle (I10)."
+    },
+    {
+      "id": "today",
+      "label": "Today",
+      "status": "active",
+      "version": 1,
+      "expression": "count(calendar where not cancelled and today(start, end) and end > now)",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.calendar.today",
+        "cockpit.calendar.today.rows",
+        "brief.calendar_rows",
+        "tessa.calendar_answers"
+      ],
+      "notes": "O1: events of today's civil day that have not ended yet. At noon, morning events that are over are hidden; in-progress events stay. Device zone from the facts' clock, never hard-coded Chicago (I10)."
+    },
+    {
+      "id": "tomorrow",
+      "label": "Tomorrow",
+      "status": "active",
+      "version": 1,
+      "expression": "count(calendar where not cancelled and tomorrow(start, end))",
+      "params": {},
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.calendar.tomorrow",
+        "cockpit.calendar.tomorrow.rows"
+      ],
+      "notes": "Events overlapping tomorrow's civil day. Civil days, not now + 24 h, so it is correct across DST (I10)."
+    },
+    {
+      "id": "next_7_days",
+      "label": "Next 7 Days",
+      "status": "active",
+      "version": 1,
+      "expression": "count(calendar where not cancelled and next_days(start, end, window_days))",
+      "params": {
+        "window_days": 7
+      },
+      "unit": "count",
+      "format": "integer",
+      "consumers": [
+        "cockpit.calendar.next_7_days",
+        "cockpit.calendar.next_7_days.rows",
+        "brief.calendar_header_count"
+      ],
+      "notes": "Events overlapping [start of today, start of today + 7 civil days)."
+    },
+    {
+      "id": "brief_freshness",
+      "label": "Brief Freshness",
+      "status": "active",
+      "version": 1,
+      "expression": "as_seconds(now - earliest(sources.lastRefreshAt where requiredForBrief))",
+      "params": {},
+      "unit": "seconds",
+      "format": "duration_seconds",
+      "consumers": [
+        "brief.header_freshness",
+        "cockpit.compact_brief_freshness"
+      ],
+      "notes": "D2: age of the OLDEST required source refresh (MIN), so a stale source is never hidden. A required source that never refreshed makes it unknown. The Brief header must render this row (I6)."
+    },
+    {
+      "id": "data_projection_freshness",
+      "label": "Data Projection Freshness",
+      "status": "active",
+      "version": 1,
+      "expression": "as_seconds(now - latest(metrics.watermarkAt where id == 'minutes_generated'))",
+      "params": {},
+      "unit": "seconds",
+      "format": "duration_seconds",
+      "consumers": [],
+      "notes": "Age of the relevant projection watermark. The relevant set is minutes_generated, the old reducer's implicit default. No consumer today."
+    },
+    {
+      "id": "metric_provenance_coverage",
+      "label": "Metric Provenance Coverage",
+      "status": "active",
+      "version": 1,
+      "expression": "count(metrics where displayed and provenanceComplete and id != 'metric_provenance_coverage') / count(metrics where displayed and id != 'metric_provenance_coverage') * 100",
+      "params": {},
+      "unit": "percent",
+      "format": "percent0",
+      "consumers": [],
+      "notes": "Displayed metrics (excluding itself) with complete provenance. Nothing displayed = unknown."
+    },
+    {
+      "id": "rate.inspectClassify",
+      "label": "Rate: inspectClassify",
+      "status": "active",
+      "version": 1,
+      "expression": "0.40",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.usefulSummary",
+      "label": "Rate: usefulSummary",
+      "status": "active",
+      "version": 1,
+      "expression": "0.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.completedArchiveDisposition",
+      "label": "Rate: completedArchiveDisposition",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). R2: archive is 0.25 min per email."
+    },
+    {
+      "id": "rate.disposition_archive_single",
+      "label": "Rate: disposition_archive_single",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.disposition_handle_single",
+      "label": "Rate: disposition_handle_single",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.bulkArchive",
+      "label": "Rate: bulkArchive",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). R2: per-item rate x count, 0.25 per email, no setup fee, no cap. Today's code pays 1.00 + 0.08 x N capped at 8.00; the 1.00 base is NOT carried as a per-item rate."
+    },
+    {
+      "id": "rate.labelApplyStandalone",
+      "label": "Rate: labelApplyStandalone",
+      "status": "active",
+      "version": 1,
+      "expression": "0.15",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.labelCreateNew",
+      "label": "Rate: labelCreateNew",
+      "status": "active",
+      "version": 1,
+      "expression": "0.30",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.bulkClassifyHomogeneous",
+      "label": "Rate: bulkClassifyHomogeneous",
+      "status": "active",
+      "version": 1,
+      "expression": "0.40",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). R2: per-item rate x count, no discount or cap (today: 0.40 + 0.05 x N, cap 6.00)."
+    },
+    {
+      "id": "rate.bulkClassifyMixed",
+      "label": "Rate: bulkClassifyMixed",
+      "status": "active",
+      "version": 1,
+      "expression": "0.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). Per item, unchanged (already per-item x count)."
+    },
+    {
+      "id": "rate.draftSourceGroundedReply",
+      "label": "Rate: draftSourceGroundedReply",
+      "status": "active",
+      "version": 1,
+      "expression": "2.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). R6: Emails Prepared credit is this rate."
+    },
+    {
+      "id": "rate.reviseDraft",
+      "label": "Rate: reviseDraft",
+      "status": "active",
+      "version": 1,
+      "expression": "1.00",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.sendPrepared",
+      "label": "Rate: sendPrepared",
+      "status": "active",
+      "version": 1,
+      "expression": "0.20",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.calendarEventFromSource",
+      "label": "Rate: calendarEventFromSource",
+      "status": "active",
+      "version": 1,
+      "expression": "2.00",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.shortReminder",
+      "label": "Rate: shortReminder",
+      "status": "active",
+      "version": 1,
+      "expression": "1.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.deleteDismiss",
+      "label": "Rate: deleteDismiss",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.waitingOnAdd",
+      "label": "Rate: waitingOnAdd",
+      "status": "active",
+      "version": 1,
+      "expression": "0.35",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.durableLesson",
+      "label": "Rate: durableLesson",
+      "status": "active",
+      "version": 1,
+      "expression": "0.75",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.missionOpen",
+      "label": "Rate: missionOpen",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.missionClose",
+      "label": "Rate: missionClose",
+      "status": "active",
+      "version": 1,
+      "expression": "0.10",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.openLoopCreate",
+      "label": "Rate: openLoopCreate",
+      "status": "active",
+      "version": 1,
+      "expression": "0.30",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.openLoopResolve",
+      "label": "Rate: openLoopResolve",
+      "status": "active",
+      "version": 1,
+      "expression": "0.15",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.phoneCallPlaced",
+      "label": "Rate: phoneCallPlaced",
+      "status": "active",
+      "version": 1,
+      "expression": "0.25",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.calendarEventUpdate",
+      "label": "Rate: calendarEventUpdate",
+      "status": "active",
+      "version": 1,
+      "expression": "1.00",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.calendarEventDelete",
+      "label": "Rate: calendarEventDelete",
+      "status": "active",
+      "version": 1,
+      "expression": "0.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.emailHold",
+      "label": "Rate: emailHold",
+      "status": "active",
+      "version": 1,
+      "expression": "0.15",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4)."
+    },
+    {
+      "id": "rate.attentionSummary",
+      "label": "Rate: attentionSummary",
+      "status": "active",
+      "version": 1,
+      "expression": "0.15",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). D-g 2026-10-17 placeholder: the lowest email-handling rate (emailHold 0.15) pending the F1b default-rate review."
+    },
+    {
+      "id": "rate.emailReplySent",
+      "label": "Rate: emailReplySent",
+      "status": "active",
+      "version": 1,
+      "expression": "2.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). B12 option C (AirBoss ruling 2026-10-21, tools/director/B12-RATES-DECISION-MEMO-20261020.md; factory_grid_v2 adds only this row and the other two B12 rows, no existing rate moves). The verified send of a Tessa-authored email draft, credited instead of sendPrepared: with the 2.50 draft (draftSourceGroundedReply), 5.00 for B12's email drafted and sent. Owner call (i) default: 2.50 here; the alternative is draft 3.00 + send 2.00."
+    },
+    {
+      "id": "rate.textReplySent",
+      "label": "Rate: textReplySent",
+      "status": "active",
+      "version": 1,
+      "expression": "0.50",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). B12 option C (AirBoss ruling 2026-10-21, tools/director/B12-RATES-DECISION-MEMO-20261020.md; factory_grid_v2 adds only this row and the other two B12 rows, no existing rate moves). The verified send of an SMS whose lifecycle has a Tessa-authored version, credited instead of sendPrepared: with the 2.50 draft, 3.00 for B12's text drafted and sent."
+    },
+    {
+      "id": "rate.appOperation",
+      "label": "Rate: appOperation",
+      "status": "active",
+      "version": 1,
+      "expression": "2.00",
+      "params": {},
+      "unit": "minutes/item",
+      "format": "decimal2",
+      "consumers": [
+        "time_generated.writers",
+        "settings.my_rates"
+      ],
+      "notes": "Factory default per-item minutes; My rates overrides win (R4). B12 option C (AirBoss ruling 2026-10-21, tools/director/B12-RATES-DECISION-MEMO-20261020.md; factory_grid_v2 adds only this row and the other two B12 rows, no existing rate moves). One verified AP1 Done receipt for an app operation (a goal, never a tap); refused, unavailable or outcome-unknown earns nothing. Owner call (ii) default: physical apps (grill, garage) earn it too."
+    }
+  ]
+}
